@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimedia Tutorial: Unit I in Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd)}
+aside a{display:block;padding:6px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:860px;padding:24px 32px 60px}
+h1{font-size:1.9rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Multimedia Tutorial</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const r=String.raw;
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Example')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+add('Unit I','1. Multimedia: Definition and Elements',r`
+<h2>Definition</h2>
+<p><b>Multimedia</b> is any combination of <b>text, graphic art (images), sound, animation and video</b> that is <b>delivered by computer</b> or another digital device. The word comes from <i>multi</i> (many) and <i>media</i> (the means of carrying information).</p>
+<ul>
+<li>When the end user (the viewer) can <b>control what is delivered and when</b>, it is <b>interactive multimedia</b>.</li>
+<li>When the project also gives a <b>structure of linked elements</b> through which the user can <b>navigate</b>, interactive multimedia becomes <b>hypermedia</b>.</li>
+</ul>
+<pre><code>Multimedia      = text + images + sound + animation + video   (delivered digitally)
+Interactive MM  = multimedia + user control
+Hypermedia      = interactive multimedia + linked structure to navigate</code></pre>
+<h2>Elements of Multimedia</h2>
+<div class="tw"><table><tr><th>Element</th><th>What it is</th><th>Typical use</th><th>Common formats</th></tr>
+<tr><td>Text</td><td>Words and numbers in a chosen font</td><td>Titles, menus, content, captions</td><td>TXT, RTF, DOCX, PDF, HTML</td></tr>
+<tr><td>Images (graphics)</td><td>Still pictures, drawings, photographs</td><td>Backgrounds, buttons, illustrations</td><td>JPEG, PNG, GIF, BMP, SVG</td></tr>
+<tr><td>Audio (sound)</td><td>Speech, music, sound effects</td><td>Narration, background music, alerts</td><td>WAV, MP3, AAC, MIDI</td></tr>
+<tr><td>Animation</td><td>Illusion of movement from a series of drawn or computed images</td><td>Explaining processes, cartoons, effects</td><td>GIF, SWF, HTML5/CSS, FLV</td></tr>
+<tr><td>Video</td><td>Recorded moving pictures with sound</td><td>Interviews, demonstrations, movies</td><td>MP4, AVI, MOV, MKV</td></tr></table></div>
+<h2>Characteristics of a Multimedia System</h2>
+<ul>
+<li><b>Integration:</b> several media combined into one presentation.</li>
+<li><b>Digital:</b> every element is stored as numbers (bits), so it can be edited, copied and compressed without loss of the original design.</li>
+<li><b>Interactivity:</b> the user chooses the path, order and pace.</li>
+<li><b>Synchronisation:</b> time-based media (audio, video, animation) must stay in step.</li>
+<li><b>Non-linear access:</b> the user can jump to any part, instead of reading from start to end.</li>
+</ul>
+<h2>Linear vs Non-Linear Multimedia</h2>
+<div class="tw"><table><tr><th></th><th>Linear</th><th>Non-linear (interactive)</th></tr><tr><td>Flow</td><td>Fixed order from beginning to end</td><td>User chooses the path with menus, buttons and links</td></tr><tr><td>Control</td><td>Author</td><td>User</td></tr><tr><td>Examples</td><td>A movie, a slide show played automatically</td><td>Educational CD, website, game, kiosk</td></tr></table></div>
+<h2>Components of a Multimedia System</h2>
+<ul><li><b>Hardware:</b> processor, memory, storage, sound card, graphics card, display, speakers, microphone, camera, scanner, input devices.</li><li><b>Software:</b> operating system, editing tools for each medium, and an <b>authoring system</b> that combines them (Unit V).</li><li><b>Content:</b> the text, pictures, audio and video themselves.</li><li><b>People:</b> the production team (Unit V).</li></ul>
+<div class="note"><b>Exam tip:</b> a typical 2- or 5-mark question is "Define multimedia and list its elements". Give the three-level definition (multimedia, interactive multimedia, hypermedia) and the five elements.</div>`);
+
+add('Unit I','2. Use of Multimedia',r`
+<p>Multimedia is used wherever information must be presented in an <b>attractive, memorable and interactive</b> way. Combining sight, sound and interaction holds attention better than plain text and helps people understand and remember.</p>
+<div class="tw"><table><tr><th>Area</th><th>Uses</th><th>Examples</th></tr>
+<tr><td><b>Business</b></td><td>Presentations, training, marketing and sales, product catalogues, databases, e-commerce, internal communication, kiosks</td><td>Slide presentations, online product demos, employee training modules, intranet portals</td></tr>
+<tr><td><b>Schools and education</b></td><td>Computer-based training, interactive lessons, simulations, distance learning, "edutainment"</td><td>E-learning courses, virtual science labs, language-learning software, video lectures</td></tr>
+<tr><td><b>Home</b></td><td>Games, entertainment, reference works, e-books, "infotainment", streaming</td><td>Video games, encyclopaedia software, music and video streaming</td></tr>
+<tr><td><b>Public places</b></td><td>Information and service points, often touch screens</td><td>Railway/airport kiosks, museum guides, shopping-mall directories, ATMs, ticketing machines</td></tr>
+<tr><td><b>Virtual reality</b></td><td>Immersive, computer-generated 3-D worlds</td><td>Flight simulators, medical training, architectural walk-throughs, VR games</td></tr>
+<tr><td><b>Other fields</b></td><td>Medicine, engineering, science, art, journalism, advertising</td><td>3-D anatomy models, CAD walkthroughs, multimedia news, digital art</td></tr></table></div>
+<h2>Multimedia in Business</h2>
+<p>Companies use multimedia for <b>presentations</b> (slides with images, charts and video), <b>training</b> (employees learn at their own pace and repeat lessons), <b>sales and marketing</b> (interactive brochures, demos), and <b>kiosks</b> that let customers find products or information without staff.</p>
+<h2>Multimedia in Schools</h2>
+<p>Learners can see, hear and try things: a heart that beats on screen, a chemical reaction that is too dangerous for a lab, a language lesson with pronunciation. Software adapts to the learner's speed and gives instant feedback. <b>Distance learning</b> delivers classes over the Internet.</p>
+<h2>Multimedia at Home</h2>
+<p>Entertainment is the biggest area: games, DVDs and streaming. <b>Edutainment</b> combines education with entertainment; <b>infotainment</b> combines information with entertainment (interactive news, travel guides).</p>
+<h2>Multimedia in Public Places</h2>
+<p>Kiosks are stand-alone computers with a touch screen placed in public spaces. Design rules: simple menus, large buttons, no keyboard needed, quick responses, automatic reset after each user, and a rugged enclosure.</p>
+<h2>Virtual Reality</h2>
+<p><b>Virtual reality (VR)</b> places the user inside a computer-generated 3-D environment, usually with a head-mounted display and motion tracking or data gloves, so the user can look around and interact as if present. It is the most demanding form of multimedia, needing fast graphics and low delay.</p>
+<h2>Advantages and Limitations</h2>
+<div class="tw"><table><tr><th>Advantages</th><th>Limitations</th></tr><tr><td>Engaging and easy to remember; several senses are used; interactive and self-paced; the same content can be reused and updated; can show things impossible to see in real life</td><td>Expensive and time-consuming to produce; needs capable hardware; large files; compatibility and copyright issues; badly designed projects overwhelm users</td></tr></table></div>`);
+
+add('Unit I','3. Delivering Multimedia',r`
+<p>Once a multimedia project is built, it must reach the user. The choice of <b>delivery method</b> affects how large the files may be, how fast the media must run, and how the project is designed.</p>
+<h2>Delivery Media (offline)</h2>
+<div class="tw"><table><tr><th>Medium</th><th>Capacity (approx.)</th><th>Notes</th></tr>
+<tr><td>CD-ROM</td><td>650-700 MB</td><td>Cheap to produce, slow compared with a hard disk. A <b>hybrid CD</b> works on both Windows and Mac.</td></tr>
+<tr><td>DVD</td><td>4.7 GB (single layer), 8.5 GB (dual layer)</td><td>Full-length video, large projects</td></tr>
+<tr><td>Blu-ray disc</td><td>25 GB (single), 50 GB (dual)</td><td>High-definition video</td></tr>
+<tr><td>USB flash drive / memory card</td><td>Gigabytes</td><td>Rewritable, quick to copy, no moving parts</td></tr>
+<tr><td>Hard disk / kiosk / embedded system</td><td>Large</td><td>Fast; used where the project is installed on one machine</td></tr></table></div>
+<p>Disc delivery needs <b>mastering</b>: the files are organised, tested on target machines, and a master disc is made for duplication. The disc format must be readable by many systems (for example the ISO 9660 file system on CDs).</p>
+<h2>Delivery over Networks</h2>
+<ul>
+<li><b>Internet / World Wide Web:</b> reaches a global audience instantly and can be updated at any time, but speed depends on the user's <b>bandwidth</b>.</li>
+<li><b>Intranet:</b> a private network inside an organisation, usually faster and more predictable than the Internet.</li>
+<li><b>Download:</b> the whole file is copied before it plays. <b>Streaming:</b> playback begins after a short buffer and continues while the rest arrives, so the stream's data rate must stay below the available bandwidth.</li>
+</ul>
+<h2>Bandwidth and File Size</h2>
+<p><b>Bandwidth</b> is the amount of data that can be moved per second, measured in <b>bits per second</b> (bps; kbps, Mbps, Gbps). File sizes are in <b>bytes</b>, and 1 byte = 8 bits. Download time = file size in bits divided by speed in bits per second.</p>
+<div class="tw"><table><tr><th>Connection (typical order of magnitude)</th><th>Speed</th></tr><tr><td>Dial-up modem</td><td>up to 56 kbps</td></tr><tr><td>ADSL / basic broadband</td><td>a few Mbps</td></tr><tr><td>Cable / fibre broadband</td><td>tens to hundreds of Mbps</td></tr><tr><td>Local network (Ethernet)</td><td>100 Mbps to 1 Gbps</td></tr></table></div>
+<p><b>Worked example:</b> how big is 5 minutes of CD-quality stereo sound, and how long does it take to download?</p>
+<ul>
+<li>Data rate = 44,100 samples/s &times; 16 bits &times; 2 channels = 1,411,200 bits/s = 176,400 bytes/s.</li>
+<li>Size = 176,400 &times; 300 s = 52,920,000 bytes, about <b>53 MB</b>.</li>
+<li>Over a 1 Mbps link: 52.92 MB &times; 8 = 423 Mb, so about 423 s, roughly <b>7 minutes</b>. Over 8 Mbps: about 53 s.</li>
+</ul>
+<h2>Making Delivery Practical</h2>
+<ul>
+<li><b>Compression:</b> <i>lossless</i> (exact, e.g. PNG, FLAC) or <i>lossy</i> (smaller but approximate, e.g. JPEG, MP3, H.264). Lossy compression makes web delivery possible.</li>
+<li>Reduce image size and colour depth, lower audio sampling rate, shorten video, and offer low- and high-quality versions.</li>
+<li>Use standard formats and players (HTML5 audio/video) so users do not need special plug-ins.</li>
+<li>Test on the slowest and oldest target system.</li>
+</ul>
+<h2>Copyright and Licensing</h2>
+<p>Text, pictures, music and video belong to their creators. A project must use original material, material in the public domain, or material licensed (often for a fee or with credit). Using content without permission is infringement, even on a school project that is published.</p>
+<div class="tw"><table><tr><th></th><th>Offline (disc, drive)</th><th>Online (Internet / intranet)</th></tr><tr><td>Speed of media</td><td>Fast, predictable</td><td>Depends on bandwidth</td></tr><tr><td>Updating</td><td>New copies must be distributed</td><td>Update once on the server</td></tr><tr><td>Reach</td><td>Limited to copies sold</td><td>Global</td></tr><tr><td>File size limit</td><td>Disc capacity</td><td>Practical download time</td></tr></table></div>`);
+
+add('Unit I','4. Text: About Fonts and Faces',r`
+<h2>Why Text Matters</h2>
+<p>Even in a project rich in pictures and sound, <b>text is the basic element</b>: titles, menus, buttons and body copy carry most of the information. Good typography makes a project readable and gives it a personality.</p>
+<h2>Typeface and Font</h2>
+<ul>
+<li><b>Typeface (face):</b> a family of graphic characters with a common design, such as Times New Roman, Arial or Georgia. It usually includes many sizes and styles.</li>
+<li><b>Font:</b> a collection of characters of <b>one size and style</b> belonging to a particular typeface, e.g. Arial Bold 12 point. In digital use the word "font" often means the font file for a whole typeface.</li>
+</ul>
+<h2>Classification of Typefaces</h2>
+<div class="tw"><table><tr><th>Category</th><th>Description</th><th>Examples</th><th>Typical use</th></tr>
+<tr><td><b>Serif</b></td><td>Small strokes (serifs) at the ends of letters</td><td>Times New Roman, Georgia, Garamond</td><td>Long printed text; traditional look</td></tr>
+<tr><td><b>Sans serif</b></td><td>No serifs; plain, clean strokes</td><td>Arial, Helvetica, Verdana, Calibri</td><td>Screens, menus, buttons, small sizes</td></tr>
+<tr><td><b>Monospaced</b></td><td>Every character has the same width</td><td>Courier New, Consolas</td><td>Program code, tables</td></tr>
+<tr><td><b>Script</b></td><td>Imitates handwriting or calligraphy</td><td>Brush Script, Lucida Handwriting</td><td>Invitations, accents (not body text)</td></tr>
+<tr><td><b>Decorative (display)</b></td><td>Unusual, themed shapes</td><td>Impact, Jokerman</td><td>Headlines, logos; short text only</td></tr></table></div>
+<h2>Anatomy and Measurements</h2>
+<pre><code>        ascender line ----- b d h k l
+        cap height   ----- H
+        x-height     ----- x a e o  (height of lowercase letters)
+        baseline     ----- the line the letters sit on
+        descender line ---- g j p q y   (parts that drop below)</code></pre>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Point (pt)</td><td>Unit of type size: 1 point = 1/72 inch (about 0.35 mm). 12 points = 1 <b>pica</b>.</td></tr>
+<tr><td>Leading</td><td>Space between lines of text, measured from baseline to baseline. Named after the lead strips used in metal type.</td></tr>
+<tr><td>Kerning</td><td>Adjusting the space between a <b>specific pair</b> of letters (e.g. "AV", "To") so they look evenly spaced.</td></tr>
+<tr><td>Tracking</td><td>Adjusting the spacing over a <b>whole range</b> of text.</td></tr>
+<tr><td>Weight and style</td><td>Light, regular, bold, italic (slanted), condensed, extended.</td></tr>
+<tr><td>Case</td><td>UPPERCASE and lowercase. ALL CAPS is harder to read in long passages.</td></tr>
+<tr><td>Alignment</td><td>Left, right, centred, justified.</td></tr></table></div>
+<h2>Bitmap and Outline Fonts</h2>
+<div class="tw"><table><tr><th></th><th>Bitmap font</th><th>Outline (scalable) font</th></tr><tr><td>Stored as</td><td>A grid of pixels for each size</td><td>Mathematical curves (Bezier) describing each shape</td></tr><tr><td>Scaling</td><td>Looks jagged when enlarged; a separate bitmap needed for each size</td><td>Scales smoothly to any size and any output device</td></tr><tr><td>Examples</td><td>Old screen fonts</td><td>TrueType (.ttf), PostScript Type 1, OpenType (.otf), WOFF (web)</td></tr></table></div>
+<p><b>Anti-aliasing</b> smooths the jagged edges of screen text by blending edge pixels with the background colour, which improves readability on low-resolution displays.</p>`);
+
+add('Unit I','5. Using Text in Multimedia and Computers and Text',r`
+<h2>Where Text Is Used in a Project</h2>
+<ul><li><b>Navigation:</b> menus, buttons, labels, links, and the title bar.</li><li><b>Content:</b> headings, body text, captions, quotations.</li><li><b>Help and instructions:</b> tool tips, dialogues, error messages.</li><li><b>Special effects:</b> animated titles, subtitles over video, text in logos.</li></ul>
+<h2>Designing with Text: Guidelines</h2>
+<ul>
+<li><b>Use as few typefaces as possible</b> (two or three), and vary size, weight or style to give emphasis instead of adding more faces.</li>
+<li>For <b>small text</b> use a medium-weight sans serif; for <b>large headings</b> a bold or decorative face is fine.</li>
+<li>Keep <b>enough contrast</b> between text and background (dark on light, or light on dark), and avoid busy pictures behind text.</li>
+<li>Use a <b>readable size</b> for the display and viewing distance (larger for a kiosk or projector).</li>
+<li>Keep lines short, with generous leading; avoid long passages in all capitals.</li>
+<li><b>Menus and buttons:</b> short clear words, consistent position and style.</li>
+<li>Do not rely on colour alone to carry meaning (some users are colour-blind).</li>
+<li>Do not use text that blinks or scrolls without a way to stop it.</li>
+<li>Proofread: spelling mistakes ruin a professional look.</li>
+<li>Use <b>symbols and icons</b> where they are understood faster than words, but label them.</li>
+</ul>
+<h2>Computers and Text</h2>
+<h3 class="s">Character sets and encoding</h3>
+<p>A computer stores every character as a number. A <b>character set</b> maps characters to numbers; an <b>encoding</b> defines how those numbers are stored as bytes.</p>
+<div class="tw"><table><tr><th>Standard</th><th>Description</th></tr>
+<tr><td>ASCII</td><td>7-bit code, 128 characters (English letters, digits, punctuation, control codes). 'A' = 65, 'a' = 97, '0' = 48.</td></tr>
+<tr><td>Extended ASCII / ISO 8859-1 / Windows-1252</td><td>8-bit, 256 characters; adds accented letters for Western European languages. Different systems used different "code pages".</td></tr>
+<tr><td>Unicode</td><td>One universal set for all the world's writing systems, with over 140,000 characters. Each character has a code point such as <b>U+0041</b> ('A'). Indian scripts have their own blocks, e.g. Devanagari U+0900-097F, Tamil U+0B80-0BFF.</td></tr>
+<tr><td>UTF-8 / UTF-16 / UTF-32</td><td>Encodings of Unicode. <b>UTF-8</b> uses 1 byte for ASCII and 2 to 4 bytes for other characters (a Tamil letter takes 3). It is the standard on the web.</td></tr></table></div>
+<h3 class="s">Text file formats</h3>
+<div class="tw"><table><tr><th>Format</th><th>Features</th></tr><tr><td>TXT</td><td>Plain characters only, no fonts or styles; opens anywhere</td></tr><tr><td>RTF</td><td>Rich Text Format: text with fonts and styles, readable by many programs</td></tr><tr><td>DOC / DOCX</td><td>Word-processor documents with full formatting</td></tr><tr><td>PDF</td><td>Fixed layout; fonts can be embedded so it looks the same everywhere</td></tr><tr><td>HTML</td><td>Marked-up text for the web; appearance depends on the browser and fonts available</td></tr></table></div>
+<h3 class="s">The font portability problem</h3>
+<p>A font only displays if it is installed on the viewer's computer. If it is missing, the system <b>substitutes</b> another font, which changes line lengths and breaks the layout. Solutions:</p>
+<ul><li>Use <b>common (web-safe) fonts</b> such as Arial, Times New Roman, Verdana, Georgia.</li><li><b>Embed or package</b> the fonts with the project (check the licence) or use web fonts (WOFF) loaded from the server.</li><li><b>Convert special headings to graphics</b> (bitmaps or vector images) so they look the same everywhere. The cost: larger files, no text search or editing, and poorer accessibility, so give them alternative text.</li></ul>
+<div class="note">Computers also draw text differently: screens have about 72-110 pixels per inch while printers use 300 dots per inch or more, so text that looks fine in print may be too small or fuzzy on screen.</div>`);
+
+add('Unit I','6. Font Editing and Design Tools',r`
+<h2>Why Edit or Design Fonts?</h2>
+<p>Standard fonts may lack a symbol, a company logo character, a special letter for a language, or the exact look a project needs. A <b>font editing and design tool</b> lets you create new fonts, modify existing ones, add special characters and produce font files usable in other programs. (Always check the licence before modifying someone else's font.)</p>
+<h2>Common Tools</h2>
+<div class="tw"><table><tr><th>Tool</th><th>Notes</th></tr>
+<tr><td><b>Fontographer</b></td><td>Classic professional font editor (originally from Altsys, later Macromedia, now FontLab); draws and modifies outlines, exports TrueType, PostScript and OpenType fonts</td></tr>
+<tr><td><b>FontLab</b></td><td>Professional editor for designing and producing complete font families</td></tr>
+<tr><td><b>Glyphs</b></td><td>Modern font editor for macOS</td></tr>
+<tr><td><b>FontForge</b></td><td>Free, open-source editor for Windows, Linux and macOS</td></tr>
+<tr><td><b>FontCreator, BirdFont</b></td><td>Easier editors for creating or tweaking fonts</td></tr>
+<tr><td>Vector drawing programs (Illustrator, Inkscape)</td><td>Used to draw letter shapes that are then imported into a font editor</td></tr></table></div>
+<h2>How a Font Is Made</h2>
+<ol>
+<li><b>Design the glyphs:</b> each character (glyph) is drawn as an outline built from straight lines and <b>Bezier curves</b>, defined by anchor points and control handles.</li>
+<li><b>Set the metrics:</b> the <b>advance width</b> of each character and its <b>side bearings</b> (the space left and right).</li>
+<li><b>Kerning:</b> define adjustments for awkward pairs such as AV, To, Wa.</li>
+<li><b>Hinting:</b> add instructions that make small text snap to the pixel grid so it stays sharp on screen.</li>
+<li><b>Generate and install:</b> export as TrueType (.ttf) or OpenType (.otf), install it, and test it in several programs and sizes.</li>
+</ol>
+<h2>What the Tools Allow</h2>
+<ul><li>Altering the shapes of characters (slant, weight, width) to make a related style.</li><li>Creating <b>special characters</b>: logos, symbols, icons, ligatures, characters for other languages.</li><li>Combining characters from different fonts into one.</li><li>Creating <b>bitmap fonts</b> by editing pixels for a particular size (useful for very small screen text).</li><li>Converting a font between formats.</li></ul>
+<div class="note"><b>Remember:</b> editing a font means editing <b>outlines</b> (curves) and <b>metrics</b> (spacing). Good fonts need consistent stroke weights, even spacing, and a matching design across all glyphs.</div>`);
+
+add('Unit I','7. Hypermedia and Hypertext',r`
+<h2>Hypertext</h2>
+<p><b>Hypertext</b> is text that is <b>not read in a single line from start to end</b>. Words or phrases are connected by <b>links</b> to other text, so the reader can jump to related information in any order. A link is activated by a click or touch. The idea turns a document into a network of connected pieces.</p>
+<h2>Hypermedia</h2>
+<p><b>Hypermedia</b> extends hypertext to <b>all media</b>: a link can lead to an image, sound, animation, video or another program, and the link itself can be a picture or button. The World Wide Web is the best-known hypermedia system.</p>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Hypertext</td><td>Linked text only</td></tr><tr><td>Hypermedia</td><td>Linked text, graphics, audio, video, animation</td></tr><tr><td>Multimedia</td><td>Several media together; may be linear and not linked</td></tr></table></div>
+<h2>Basic Parts</h2>
+<ul><li><b>Node (page):</b> a unit of information such as a page or screen.</li><li><b>Link:</b> a connection from one node to another (or to another place in the same node).</li><li><b>Anchor (hot spot, button, hotword):</b> the part the user clicks: a word, picture or button.</li><li><b>Navigation:</b> moving through the structure by following links.</li></ul>
+<h2>History</h2>
+<div class="tw"><table><tr><th>Year</th><th>Milestone</th></tr>
+<tr><td>1945</td><td>Vannevar Bush describes the <b>Memex</b>, a desk-sized device storing linked documents ("As We May Think")</td></tr>
+<tr><td>1960s</td><td><b>Ted Nelson</b> coins the terms <b>hypertext</b> and hypermedia and starts Project Xanadu; Douglas Engelbart demonstrates linked, interactive computing (1968)</td></tr>
+<tr><td>1987</td><td>Apple's HyperCard puts hypermedia authoring on personal computers</td></tr>
+<tr><td>1989-91</td><td><b>Tim Berners-Lee</b> creates the <b>World Wide Web</b> with HTML, HTTP and URLs</td></tr></table></div>
+<h2>A Link in HTML</h2>`+c(r`
+<p>Read the <a href="fonts.html">section on fonts</a> or
+   <a href="#glossary">jump to the glossary</a> on this page.</p>
+<a href="tour.html"><img src="tour-button.png" alt="Start the tour"></a>`,undefined,'HTML')+r`
+<p>The first two links are text anchors (hypertext); the last uses a picture as the anchor (hypermedia). <code>href</code> holds the destination; <code>#glossary</code> jumps within the same page.</p>
+<h2>Structures of Hypermedia Projects</h2>
+<div class="tw"><table><tr><th>Structure</th><th>Description</th><th>Best for</th></tr>
+<tr><td>Linear</td><td>Pages in a fixed sequence with Next / Back</td><td>Tutorials, slide shows</td></tr>
+<tr><td>Hierarchical</td><td>Tree: home page, then sections, then sub-pages</td><td>Most websites, manuals</td></tr>
+<tr><td>Network (web)</td><td>Any page can link to any other</td><td>Encyclopaedias, research</td></tr>
+<tr><td>Combination</td><td>A hierarchy with cross links and a linear path inside sections</td><td>Larger projects</td></tr></table></div>
+<h2>Navigation Aids</h2>
+<ul><li><b>Home</b>, <b>Back</b> and <b>Next</b> buttons on every page; consistent placement.</li><li><b>Site map / table of contents</b> and an <b>index</b>.</li><li><b>Breadcrumbs</b> ("Home &gt; Unit I &gt; Fonts") showing where you are.</li><li><b>Search</b> and highlighting of visited links.</li></ul>
+<h2>Searching in Hypertext</h2>
+<p>Large hypertext systems need powerful text search, based on an <b>index</b> of the words in all nodes:</p>
+<ul><li><b>Boolean operators:</b> AND (both words), OR (either word), NOT (exclude a word).</li><li><b>Wildcards / truncation:</b> <code>multi*</code> finds multimedia, multiple, multiply.</li><li><b>Phrase and proximity:</b> words next to each other or within some distance.</li><li><b>Stemming and synonyms:</b> finding word variants (play, plays, playing).</li><li><b>Relevance ranking:</b> showing the best matches first.</li></ul>
+<h2>Advantages and Problems</h2>
+<div class="tw"><table><tr><th>Advantages</th><th>Problems</th></tr><tr><td>Flexible, user-controlled reading; related information a click away; any media can be linked; easy to update</td><td>Users can feel "lost in hyperspace" and lose track of where they are; too many links overload the reader; broken links; needs careful design and testing</td></tr></table></div>
+<div class="note"><b>Authoring tools</b> for hypertext/hypermedia include HTML editors, authoring systems (Director, Authorware, ToolBook in older projects), PDF with links, and help-file creators (Unit V covers authoring systems).</div>`);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit I</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+'</div>'+t.h+
+   '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Multimedia Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
