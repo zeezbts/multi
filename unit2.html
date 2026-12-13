@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimedia Tutorial: Unit II In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Multimedia Tutorial &mdash; Unit II Deep Dive</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Formula / Code Example')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result / Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: PLAN APPROACH, ORGANIZE TOOLS & CONFIGURE WORKSPACE */
+add('Unit II','1. Images: Plan Approach, Tools & Workspace',
+'<h2>1. Before You Start to Create Graphics</h2>' +
+'<p>Visual elements—backgrounds, navigation icons, buttons, charts, and photographs—establish the immediate emotional tone and usability of a multimedia application. Jumping directly into Photoshop or Illustrator without visual planning causes inconsistent layouts, wrong pixel resolutions, and wasted rework.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 185" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="35" width="210" height="95" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="125" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">1. Plan Your Approach</text>' +
+'<text x="125" y="82" text-anchor="middle" font-size="10.5" fill="#333">&bull; Define Mood &amp; Palette</text>' +
+'<text x="125" y="99" text-anchor="middle" font-size="10.5" fill="#333">&bull; Sketch Paper Wireframes</text>' +
+'<text x="125" y="116" text-anchor="middle" font-size="10.5" fill="#333">&bull; Target Resolution &amp; DPI</text>' +
+'<line x1="230" y1="82" x2="270" y2="82" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="270" y="35" width="210" height="95" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="375" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">2. Organize Your Tools</text>' +
+'<text x="375" y="82" text-anchor="middle" font-size="10.5" fill="#333">&bull; Bitmap Paint Editors</text>' +
+'<text x="375" y="99" text-anchor="middle" font-size="10.5" fill="#333">&bull; Vector Draw Software</text>' +
+'<text x="375" y="116" text-anchor="middle" font-size="10.5" fill="#333">&bull; 3-D &amp; Batch Converters</text>' +
+'<line x1="480" y1="82" x2="520" y2="82" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="520" y="35" width="210" height="95" rx="8" fill="#2f8d46"/>' +
+'<text x="625" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3. Configure Workspace</text>' +
+'<text x="625" y="82" text-anchor="middle" font-size="10.5" fill="#e8f5ec">&bull; Dual Calibrated Monitors</text>' +
+'<text x="625" y="99" text-anchor="middle" font-size="10.5" fill="#e8f5ec">&bull; High RAM + SSD + Stylus</text>' +
+'<text x="625" y="116" text-anchor="middle" font-size="10.5" fill="#e8f5ec">&bull; Structured Asset Folders</text>' +
+'<text x="375" y="162" text-anchor="middle" font-size="12" fill="#555">Three-Step Pre-Production Setup Before Creating Still Images</text>' +
+'</svg>' +
+'<figcaption>Figure 2.1: Structured graphic pre-production workflow: Planning, Tool Selection, and Workspace Configuration.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Step 1: Plan Your Approach</h2>' +
+'<ul>' +
+'<li><b>Establish Visual Hierarchy &amp; Flow:</b> Design layouts so the viewer\'s eye naturally scans the main headline first, content second, and navigation buttons third (F-pattern or Z-pattern layout).</li>' +
+'<li><b>Paper Sketching &amp; Wireframing:</b> Rough pencil sketches take minutes to revise compared to hours of re-rendering digital artwork.</li>' +
+'<li><b>Consistency Across Screens:</b> Lock a cohesive <b>3–5 colour palette</b>, consistent button shapes, icon stroke weights, and safe margins across all screens.</li>' +
+'<li><b>Target Platform Constraints:</b> Know the target aspect ratio (16:9 desktop, 9:16 mobile, 4:3 kiosk) and bandwidth budget before setting canvas pixel dimensions.</li>' +
+'</ul>' +
+
+'<h2>3. Step 2: Organize Your Graphic Tools</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Tool Category</th><th>Primary Purpose</th><th>Industry &amp; Open-Source Examples</th></tr>' +
+'<tr><td><b>Authoring Built-in Tools</b></td><td>Drawing simple lines, rectangles, buttons and basic shapes inside the authoring app</td><td>PowerPoint, Articulate Storyline, HTML5 Canvas</td></tr>' +
+'<tr><td><b>Bitmap (Paint) Editors</b></td><td>Photo retouching, pixel-level shading, colour grading, masking and digital painting</td><td>Adobe Photoshop, GIMP, Krita, Corel Painter</td></tr>' +
+'<tr><td><b>Vector (Draw) Editors</b></td><td>Scalable logos, UI icons, technical diagrams, charts and typography outlines</td><td>Adobe Illustrator, Inkscape, CorelDRAW, Figma</td></tr>' +
+'<tr><td><b>3-D Modelling &amp; Rendering</b></td><td>Building photorealistic 3-D product models, architectural scenes and lighting</td><td>Blender (Free), Autodesk Maya, 3ds Max, Cinema 4D</td></tr>' +
+'<tr><td><b>Screen Capture &amp; Batch Utilities</b></td><td>Grabbing UI screenshots, batch resizing, renaming and converting file formats</td><td>Snagit, ShareX, IrfanView, XnConvert, ImageMagick</td></tr>' +
+'</table></div>' +
+
+'<h2>4. Step 3: Configure Your Computer Workspace</h2>' +
+'<ul>' +
+'<li><b>Dual-Monitor Layout:</b> Place the full-screen artwork canvas on a large primary colour-calibrated IPS monitor, and dock floating toolbars, layers, and asset browsers on a secondary monitor.</li>' +
+'<li><b>Hardware Calibration:</b> Use hardware colorimeters (or OS display calibration) so brightness, gamma (2.2), and white point (6500K) match standard sRGB displays.</li>' +
+'<li><b>Ergonomic Input &amp; Memory:</b> Equip at least 16–32 GB RAM for multi-layer files, fast NVMe scratch disks, and a pressure-sensitive <b>graphics tablet &amp; stylus</b> for natural hand-drawn curves.</li>' +
+'</ul>' +
+
+'<h2>5. Practical Example: Graphic Asset Specification Sheet</h2>' +
+c('PROJECT GRAPHIC DESIGN SYSTEM (Style Guide)\n' +
+  '-------------------------------------------\n' +
+  'Canvas Resolution : 1920 x 1080 px (16:9 Widescreen, 72–96 PPI)\n' +
+  'Color Profile     : sRGB IEC61966-2.1 (Web/Screen Standard)\n' +
+  'Primary Palette   : #2F8D46 (Brand Green), #1F6B33 (Dark), #F7F9F8 (Surface)\n' +
+  'Icon Grid         : 24x24 px & 48x48 px SVG vectors (2px stroke)\n' +
+  'Export Folders    : /src_psd (Editable Layers) -> /dist_img (WebP/PNG/JPEG)',
+  'Ensures visual harmony and zero resolution mismatches across all screens.',
+  'Visual Style & Workspace Configuration Standard') +
+
+pc(
+  ['<b>Eliminates expensive rework:</b> Wireframing and locking dimensions upfront prevent blurry upscaled graphics later.',
+   '<b>Faster creative throughput:</b> Dual monitors, calibrated screens and organized tool presets speed up repetitive tasks.',
+   '<b>Consistent brand &amp; UI identity:</b> Standardized palettes and icon grids make multi-screen apps look cohesive.'],
+  ['<b>Upfront planning time:</b> Sketching wireframes and setting up style guides takes extra hours before final art appears.',
+   '<b>Hardware &amp; workstation expense:</b> Dual calibrated IPS monitors, high-RAM PCs and drawing tablets increase setup costs.',
+   '<b>Multi-tool learning curve:</b> Designers must learn both bitmap (pixel) and vector (math) workflows.']
+)
+);
+
+/* TOPIC 2: MAKING STILL IMAGES */
+add('Unit II','2. Making Still Images (Bitmaps, Vectors & 3-D Rendering)',
+'<h2>1. Core Concept: How Computers Represent Still Images</h2>' +
+'<p>Still images are the backbone of visual multimedia. Depending on whether an image depicts a real-world photograph or clean geometric art, computers generate and store it using one of two fundamental paradigms: <b>Bitmaps (Raster)</b> or <b>Vector-Drawn Graphics</b>.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="22" width="340" height="175" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="190" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">Bitmap (Raster) Image = Grid of Pixels</text>' +
+'<g transform="translate(55,62)">' +
+'<rect x="0" y="0" width="22" height="22" fill="#fff" stroke="#999"/><rect x="22" y="0" width="22" height="22" fill="#2f8d46" stroke="#999"/><rect x="44" y="0" width="22" height="22" fill="#2f8d46" stroke="#999"/><rect x="66" y="0" width="22" height="22" fill="#fff" stroke="#999"/>' +
+'<rect x="0" y="22" width="22" height="22" fill="#2f8d46" stroke="#999"/><rect x="22" y="22" width="22" height="22" fill="#4cc26b" stroke="#999"/><rect x="44" y="22" width="22" height="22" fill="#4cc26b" stroke="#999"/><rect x="66" y="22" width="22" height="22" fill="#2f8d46" stroke="#999"/>' +
+'<rect x="0" y="44" width="22" height="22" fill="#2f8d46" stroke="#999"/><rect x="22" y="44" width="22" height="22" fill="#4cc26b" stroke="#999"/><rect x="44" y="44" width="22" height="22" fill="#4cc26b" stroke="#999"/><rect x="66" y="44" width="22" height="22" fill="#2f8d46" stroke="#999"/>' +
+'<rect x="0" y="66" width="22" height="22" fill="#fff" stroke="#999"/><rect x="22" y="66" width="22" height="22" fill="#2f8d46" stroke="#999"/><rect x="44" y="66" width="22" height="22" fill="#2f8d46" stroke="#999"/><rect x="66" y="66" width="22" height="22" fill="#fff" stroke="#999"/>' +
+'</g>' +
+'<text x="245" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Zoomed 400%:</text>' +
+'<text x="245" y="109" text-anchor="middle" font-size="10.5" fill="#c0392b">Jagged Staircase</text>' +
+'<text x="245" y="124" text-anchor="middle" font-size="10.5" fill="#c0392b">(Pixelation)</text>' +
+'<text x="190" y="178" text-anchor="middle" font-size="10.5" fill="#444">Best for: Photos, Scanned Art, Complex Textures</text>' +
+'<rect x="390" y="22" width="340" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="560" y="46" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">Vector Graphic = Mathematical Equations</text>' +
+'<circle cx="465" cy="106" r="42" fill="#4cc26b" stroke="#1f6b33" stroke-width="3"/>' +
+'<circle cx="465" cy="106" r="3" fill="#111"/>' +
+'<line x1="465" y1="106" x2="507" y2="106" stroke="#111" stroke-width="1.5"/>' +
+'<text x="486" y="101" text-anchor="middle" font-size="9.5" fill="#111">r=42</text>' +
+'<text x="615" y="88" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#1f6b33">&lt;circle cx="465"</text>' +
+'<text x="615" y="104" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#1f6b33">cy="106" r="42"/&gt;</text>' +
+'<text x="615" y="126" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">Zoomed 400%: Razor Sharp!</text>' +
+'<text x="560" y="178" text-anchor="middle" font-size="10.5" fill="#444">Best for: Logos, Icons, Charts, Typography, CAD</text>' +
+'</svg>' +
+'<figcaption>Figure 2.2: Bitmap pixel matrix (subject to pixelation when enlarged) vs. Vector mathematical geometry (resolution-independent).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Bitmap (Raster) Images in Depth</h2>' +
+'<p>A <b>bitmap</b> (literally "a map of bits") is a two-dimensional matrix of tiny rectangular picture elements called <b>pixels</b>. Every pixel stores its own colour value.</p>' +
+'<h3 class="s">How Bitmaps Are Acquired</h3>' +
+'<ul>' +
+'<li><b>Painting from scratch:</b> Using digital brushes, layers, and blend modes in Photoshop, GIMP, or Krita.</li>' +
+'<li><b>Digital Cameras &amp; Smartphones:</b> CMOS/CCD sensors capture light through lenses directly into multi-megapixel bitmaps.</li>' +
+'<li><b>Optical Scanners:</b> Digitize printed photographs, paintings, and documents at a chosen resolution measured in <b>DPI (Dots Per Inch)</b> (72–96 DPI for screens; 300–600 DPI for print).</li>' +
+'<li><b>Screen Captures &amp; Video Frame Grabs:</b> Capturing software UI tutorials or extracting still frames from video clips.</li>' +
+'</ul>' +
+
+'<h2>3. Vector-Drawn Graphics in Depth</h2>' +
+'<p><b>Vector graphics</b> store images as lists of geometric primitives—points, straight lines, polygons, circles, and <b>Cubic Bezier Curves</b>—defined by Cartesian coordinates <code>(x, y)</code>, stroke width, and fill colour.</p>' +
+'<ul>' +
+'<li><b>Rasterizing:</b> Converting a vector graphic into a bitmap pixel grid (fast, easy, done automatically by displays).</li>' +
+'<li><b>Autotracing:</b> Converting a bitmap into vector paths (mathematically difficult; works cleanly only on high-contrast logos and silhouettes, not complex photographs).</li>' +
+'</ul>' +
+
+'<h2>4. 3-D Drawing and Rendering Pipeline</h2>' +
+'<p>3-D tools (Blender, Maya, 3ds Max) simulate three-dimensional space to produce realistic still images:</p>' +
+'<ol>' +
+'<li><b>Modelling:</b> Shaping 3-D wireframes using primitives, <b>extrusion</b> (pushing a 2-D shape into depth), and <b>lathing</b> (revolving a profile around an axis like a potter\'s wheel).</li>' +
+'<li><b>Texturing &amp; Shading:</b> Wrapping 2-D surface maps (wood grain, brushed metal, bump/normal maps) onto the 3-D mesh.</li>' +
+'<li><b>Lighting &amp; Camera Placement:</b> Positioning virtual spotlights, ambient light, shadows, and focal length.</li>' +
+'<li><b>Rendering:</b> Calculating light rays, reflections, and perspective (via <i>Ray Tracing</i> or <i>Rasterization</i>) to output a final 2-D bitmap image.</li>' +
+'</ol>' +
+
+'<h2>5. Comprehensive Bitmap vs. Vector Comparison</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Criterion</th><th>Bitmap (Raster) Graphics</th><th>Vector-Drawn Graphics</th></tr>' +
+'<tr><td><b>Data Structure</b></td><td>2-D array of individual pixel values</td><td>Mathematical equations &amp; coordinates</td></tr>' +
+'<tr><td><b>Photorealism</b></td><td>Excellent (captures subtle shadows, skin tones &amp; gradients)</td><td>Poor for photos (looks like stylized illustration)</td></tr>' +
+'<tr><td><b>Resolution &amp; Scaling</b></td><td>Resolution-dependent; enlarging causes jagged pixels</td><td>Resolution-independent; scales infinitely without loss</td></tr>' +
+'<tr><td><b>File Size</b></td><td>Large (scales with width &times; height &times; bit depth)</td><td>Very small (scales only with geometric complexity)</td></tr>' +
+'<tr><td><b>Object Manipulation</b></td><td>Harder (pixels merge unless kept on separate layers)</td><td>Every shape remains an independent editable object</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Bitmaps:</b> Unmatched photographic realism, rich brush textures and universal browser/OS support.',
+   '<b>Vectors:</b> Infinitely scalable razor-sharp edges, tiny file sizes, and effortless object/colour editing.',
+   '<b>3-D Graphics:</b> Allows virtual camera angles, realistic lighting and reusable models from any viewpoint.'],
+  ['<b>Bitmaps:</b> Large file sizes and visible blurriness/pixelation when zoomed in.',
+   '<b>Vectors:</b> Cannot represent complex natural photographs; intricate multi-thousand-path vectors slow down CPU rendering.',
+   '<b>3-D Graphics:</b> Steep learning curve and heavy GPU/CPU rendering times.']
+)
+);
+
+/* TOPIC 3: COLOR IN MULTIMEDIA */
+add('Unit II','3. Color in Multimedia (Models, Bit Depth & Dithering)',
+'<h2>1. Physics &amp; Perception of Color</h2>' +
+'<p>Visible light is electromagnetic radiation with wavelengths between roughly <b>380 nm (violet)</b> and <b>700 nm (red)</b>. Inside the human retina, three types of cone cells respond to Red, Green, and Blue wavelengths—allowing computers to reproduce millions of colours by mixing just three primary channels.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="18" width="340" height="185" rx="8" fill="#161a17" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="190" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">RGB Additive Color Model (Screens)</text>' +
+'<circle cx="190" cy="95" r="42" fill="#ff0000" fill-opacity="0.75"/>' +
+'<circle cx="162" cy="140" r="42" fill="#00ff00" fill-opacity="0.75"/>' +
+'<circle cx="218" cy="140" r="42" fill="#0066ff" fill-opacity="0.75"/>' +
+'<text x="190" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">WHITE</text>' +
+'<text x="190" y="193" text-anchor="middle" font-size="10.5" fill="#ccc">R + G + B = White | Emitted Light (Monitors, TVs)</text>' +
+'<rect x="390" y="18" width="340" height="185" rx="8" fill="#ffffff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="560" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">CMYK Subtractive Model (Print)</text>' +
+'<circle cx="560" cy="95" r="42" fill="#00ffff" fill-opacity="0.65"/>' +
+'<circle cx="532" cy="140" r="42" fill="#ff00ff" fill-opacity="0.65"/>' +
+'<circle cx="588" cy="140" r="42" fill="#ffff00" fill-opacity="0.65"/>' +
+'<text x="560" y="128" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">BLACK (K)</text>' +
+'<text x="560" y="193" text-anchor="middle" font-size="10.5" fill="#444">C + M + Y absorbs light | Reflected Ink (Printers)</text>' +
+'</svg>' +
+'<figcaption>Figure 2.3: Additive RGB light mixing (used in digital displays) vs. Subtractive CMYK ink mixing (used in colour printing).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Major Computer Color Models</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Color Model</th><th>Components</th><th>Physics Type</th><th>Primary Application</th></tr>' +
+'<tr><td><b>RGB</b></td><td>Red (0–255), Green (0–255), Blue (0–255)</td><td><b>Additive</b> (starts with black screen; adding R+G+B yields white)</td><td>Computer monitors, smartphones, TVs, digital cameras, web CSS (<code>#RRGGBB</code>)</td></tr>' +
+'<tr><td><b>CMYK</b></td><td>Cyan, Magenta, Yellow, Key (Black) (0–100%)</td><td><b>Subtractive</b> (starts with white paper; inks absorb wavelengths; pure K ink added for crisp dark blacks)</td><td>Commercial offset &amp; inkjet printing, posters, magazines, packaging</td></tr>' +
+'<tr><td><b>HSB / HSL</b></td><td>Hue (0–360&deg; wheel), Saturation (0–100%), Brightness / Lightness (0–100%)</td><td>Human Perceptual Model</td><td>Interactive colour pickers and UI theme generation</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Color Depth (Bit Depth) &amp; Storage Math</h2>' +
+'<p><b>Color depth</b> (or bit depth) is the number of bits allocated to represent the colour of a single pixel. With <i>n</i> bits per pixel, an image can display <b>2<sup>n</sup></b> distinct colours:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Bit Depth</th><th>Formula</th><th>Maximum Colours</th><th>Common Usage</th></tr>' +
+'<tr><td><b>1-bit</b></td><td>2<sup>1</sup></td><td>2 (Monochrome B&amp;W)</td><td>Line drawings, scanned text, alpha masks</td></tr>' +
+'<tr><td><b>8-bit</b></td><td>2<sup>8</sup></td><td>256 colours (via Color Lookup Table / Palette)</td><td>Animated GIFs, retro sprites, simple icons</td></tr>' +
+'<tr><td><b>16-bit</b></td><td>2<sup>16</sup></td><td>65,536 colours (High Color: 5R-6G-5B)</td><td>Legacy mobile &amp; embedded LCD screens</td></tr>' +
+'<tr><td><b>24-bit</b></td><td>2<sup>24</sup></td><td>16,777,216 colours (True Color: 8 bits each for R, G, B)</td><td>Standard digital photographs, JPEG, web &amp; HD video</td></tr>' +
+'<tr><td><b>32-bit</b></td><td>24-bit + 8-bit Alpha</td><td>16.7M colours + 256 transparency levels</td><td>PNG graphics, UI overlays, video compositing</td></tr>' +
+'</table></div>' +
+
+'<h2>4. Palettes (CLUT) and Dithering</h2>' +
+'<ul>' +
+'<li><b>Color Lookup Table (CLUT / Palette):</b> In 8-bit images, instead of storing full 24-bit RGB values per pixel, the file stores a custom table of the 256 best colours in that image, and each pixel stores an 8-bit index (0–255) pointing to the table.</li>' +
+'<li><b>Dithering:</b> When reducing a 24-bit photo down to 8-bit (256 colours), smooth sky gradients break into ugly stripes (<i>colour banding</i>). <b>Dithering</b> (e.g., Floyd-Steinberg error diffusion) arranges tiny dots of two available colours side-by-side so the human eye optically blends them into the missing intermediate shade.</li>' +
+'</ul>' +
+
+'<h2>5. Worked File Size Calculation Example</h2>' +
+c('Formula:\nUncompressed Size (Bytes) = Width (px) * Height (px) * (Bit Depth / 8)\n\nExample: Full HD Image (1920 x 1080) at 24-bit True Color vs. 8-bit Indexed\nTotal Pixels = 1920 * 1080 = 2,073,600 pixels\n24-bit Size  = 2,073,600 * (24 / 8) = 6,220,800 Bytes (~5.93 MB)\n8-bit Size   = 2,073,600 * (8 / 8)  = 2,073,600 Bytes (~1.98 MB) + 768B palette',
+  '24-bit Raw = 5.93 MB | 8-bit Indexed = 1.98 MB (66.7% smaller)',
+  'Bitmap Memory & Storage Calculation') +
+
+pc(
+  ['<b>24-bit / 32-bit True Color:</b> Exceeds the human eye\'s ~10 million colour discrimination limit, eliminating colour banding and enabling smooth alpha transparency.',
+   '<b>Device-specific models:</b> RGB matches light-emitting displays natively, while CMYK ensures accurate physical ink reproduction.',
+   '<b>Dithering &amp; 8-bit palettes:</b> Cut file sizes by 66% while preserving acceptable visual gradients on constrained devices.'],
+  ['<b>RGB vs. CMYK gamut mismatch:</b> Bright neon RGB screen colours cannot be reproduced by CMYK printer inks, causing dull prints if unconverted.',
+   '<b>High memory consumption:</b> A single uncompressed 4K 32-bit image consumes ~33 MB of RAM.',
+   '<b>Dithering noise:</b> Heavy dithering adds visible speckled grain texture and reduces compressibility.']
+)
+);
+
+/* TOPIC 4: IMAGE FILE FORMATS */
+add('Unit II','4. Image File Formats (Compression, Transparency & Selection)',
+'<h2>1. How Image File Formats Work: Lossless vs. Lossy</h2>' +
+'<p>Because raw bitmaps consume megabytes per image, file formats apply mathematical compression algorithms before saving to disk. Choosing the wrong format causes either bloated page-load times (e.g., saving a photo as PNG) or blurry text artifacts (e.g., saving a UI logo as JPEG).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="275" y="10" width="200" height="40" rx="8" fill="#2f8d46"/>' +
+'<text x="375" y="35" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Image File Formats</text>' +
+'<line x1="375" y1="50" x2="375" y2="72" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="130" y1="72" x2="620" y2="72" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="130" y1="72" x2="130" y2="90" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="375" y1="72" x2="375" y2="90" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="620" y1="72" x2="620" y2="90" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="20" y="90" width="220" height="120" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="130" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">Lossy Bitmap</text>' +
+'<text x="130" y="132" text-anchor="middle" font-size="11" fill="#333">Discards subtle detail (DCT)</text>' +
+'<text x="130" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">JPEG, WebP (Lossy), AVIF</text>' +
+'<text x="130" y="172" text-anchor="middle" font-size="10.5" fill="#555">Best for: Photographs</text>' +
+'<text x="130" y="190" text-anchor="middle" font-size="10" fill="#c0392b">JPEG has NO transparency</text>' +
+'<rect x="265" y="90" width="220" height="120" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="375" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">Lossless / Raw Bitmap</text>' +
+'<text x="375" y="132" text-anchor="middle" font-size="11" fill="#333">100% Pixel-Exact (LZ77/LZW)</text>' +
+'<text x="375" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">PNG, GIF, TIFF, BMP</text>' +
+'<text x="375" y="172" text-anchor="middle" font-size="10.5" fill="#555">Best for: UI, Screenshots, Print</text>' +
+'<text x="375" y="190" text-anchor="middle" font-size="10" fill="#1f6b33">PNG supports Alpha Transparency</text>' +
+'<rect x="510" y="90" width="220" height="120" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="620" y="113" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">Vector &amp; Native</text>' +
+'<text x="620" y="132" text-anchor="middle" font-size="11" fill="#333">Math Paths &amp; Layers</text>' +
+'<text x="620" y="152" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">SVG, EPS, PDF, PSD, AI</text>' +
+'<text x="620" y="172" text-anchor="middle" font-size="10.5" fill="#555">Best for: Logos, Icons, Masters</text>' +
+'<text x="620" y="190" text-anchor="middle" font-size="10" fill="#1f6b33">Infinite Zoom Crispness</text>' +
+'</svg>' +
+'<figcaption>Figure 2.4: Taxonomy of Multimedia Image File Formats by data model and compression type.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Detailed Format Reference Table</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Format</th><th>Extension</th><th>Color &amp; Transparency</th><th>Compression</th><th>Ideal Multimedia Use Case</th></tr>' +
+'<tr><td><b>JPEG</b></td><td><code>.jpg, .jpeg</code></td><td>24-bit (16.7M); <b>No transparency</b></td><td>Lossy (Discrete Cosine Transform)</td><td>Real-world photographs, hero banners and complex gradients on the web.</td></tr>' +
+'<tr><td><b>PNG</b></td><td><code>.png</code></td><td>8-bit or 24/32-bit; <b>Full 8-bit Alpha transparency</b></td><td>Lossless (DEFLATE)</td><td>UI buttons, app icons, screenshots, diagrams with sharp text and drop shadows.</td></tr>' +
+'<tr><td><b>GIF</b></td><td><code>.gif</code></td><td>Max 8-bit (256 colours); 1-bit binary transparency</td><td>Lossless (LZW)</td><td>Simple frame-by-frame loop animations and tiny flat-colour badges.</td></tr>' +
+'<tr><td><b>WebP</b></td><td><code>.webp</code></td><td>24-bit + 8-bit Alpha; supports animation</td><td>Both Lossy &amp; Lossless</td><td>Modern web standard (25–35% smaller than JPEG/PNG at equal visual quality).</td></tr>' +
+'<tr><td><b>TIFF</b></td><td><code>.tif, .tiff</code></td><td>Up to 48-bit RGB/CMYK + Alpha &amp; layers</td><td>Uncompressed or Lossless</td><td>High-resolution archival scanning, commercial offset printing and publishing.</td></tr>' +
+'<tr><td><b>BMP</b></td><td><code>.bmp</code></td><td>1-bit to 32-bit RGB</td><td>Usually Uncompressed</td><td>Legacy Windows OS bitmaps; fast to read locally but far too large for web.</td></tr>' +
+'<tr><td><b>SVG</b></td><td><code>.svg</code></td><td>Infinite vector colours + CSS/JS styling</td><td>XML Text (GZIP-able)</td><td>Responsive web icons, logos, charts and interactive diagrams.</td></tr>' +
+'<tr><td><b>PSD / AI</b></td><td><code>.psd / .ai</code></td><td>Full colour depth + non-destructive layers/masks</td><td>Lossless Proprietary</td><td>Master editable source files in Adobe Photoshop (PSD) and Illustrator (AI).</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Practical Example: Responsive Web Image Delivery</h2>' +
+c('<!-- Modern HTML5 Picture Element with WebP + JPEG Fallback -->\n' +
+  '<picture>\n' +
+  '  <source srcset="hero-banner.webp" type="image/webp">\n' +
+  '  <img src="hero-banner.jpg" alt="Multimedia Studio Setup" width="1200" height="675" loading="lazy">\n' +
+  '</picture>',
+  'Delivers compact WebP to modern browsers while falling back cleanly to JPEG.',
+  'HTML5 Optimized Image Delivery') +
+
+pc(
+  ['<b>Format specialization:</b> Having distinct formats (JPEG for photos, PNG for transparency, SVG for vectors) lets developers optimize every asset type.',
+   '<b>Modern next-gen efficiency:</b> WebP and AVIF combine small lossy file sizes with full alpha transparency.',
+   '<b>Non-destructive master formats:</b> PSD, AI and TIFF preserve layers, masks and CMYK profiles for future edits.'],
+  ['<b>JPEG generation loss &amp; artifacts:</b> Re-saving a JPEG repeatedly introduces blocky compression halos ("ringing") around sharp text.',
+   '<b>PNG photo bloat:</b> Saving a high-resolution camera photo as PNG creates massive 5–15 MB files that slow down websites.',
+   '<b>GIF 256-colour limit:</b> Unsuitable for photographs due to severe colour banding.']
+)
+);
+
+/* TOPIC 5: THE POWER OF SOUND & DIGITAL AUDIO */
+add('Unit II','5. Sound: Power of Sound & Digital Audio (Deep Dive)',
+'<h2>1. The Power of Sound in Multimedia</h2>' +
+'<p><b>Sound</b> is perhaps the most sensual element of multimedia. Physically, sound is a longitudinal pressure wave created when a vibrating object (vocal cords, guitar string, speaker cone) compresses and rarefies surrounding air molecules. When these pressure waves strike the human eardrum, the brain perceives them as speech, music, or sound effects.</p>' +
+'<ul>' +
+'<li><b>Frequency (Pitch):</b> Number of complete wave cycles per second, measured in <b>Hertz (Hz)</b>. Normal human hearing spans roughly <b>20 Hz (deep bass) to 20,000 Hz / 20 kHz (high treble)</b>.</li>' +
+'<li><b>Amplitude (Loudness / Volume):</b> Height (pressure intensity) of the wave, measured logarithmically in <b>decibels (dB)</b> (0 dB = threshold of hearing; ~60 dB = normal speech; 120+ dB = threshold of pain).</li>' +
+'</ul>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<line x1="55" y1="100" x2="710" y2="100" stroke="#777" stroke-width="1.5"/>' +
+'<line x1="55" y1="20" x2="55" y2="180" stroke="#777" stroke-width="1.5"/>' +
+'<path d="M 55 100 Q 115 20, 175 100 T 295 100 T 415 100 T 535 100 T 655 100" fill="none" stroke="#2f8d46" stroke-width="3"/>' +
+'<line x1="115" y1="60" x2="115" y2="100" stroke="#c0392b" stroke-width="2" stroke-dasharray="4,2"/>' +
+'<text x="122" y="78" font-size="11" font-weight="bold" fill="#c0392b">Amplitude (Volume / dB)</text>' +
+'<line x1="175" y1="145" x2="415" y2="145" stroke="#1f6b33" stroke-width="2"/>' +
+'<line x1="175" y1="138" x2="175" y2="152" stroke="#1f6b33" stroke-width="2"/>' +
+'<line x1="415" y1="138" x2="415" y2="152" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="295" y="164" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1 Full Cycle (Period T) &rarr; Frequency f = 1/T (Hz / Pitch)</text>' +
+'<text x="380" y="193" text-anchor="middle" font-size="11.5" fill="#555">Acoustic Waveform Anatomy: Amplitude controls Loudness (dB); Frequency controls Pitch (Hz)</text>' +
+'</svg>' +
+'<figcaption>Figure 2.5: Physical properties of a sound wave—Amplitude (height) determines loudness; Frequency (cycles/sec) determines pitch.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Digital Audio Fundamentals</h2>' +
+'<p><b>Digital audio</b> is created when an <b>Analog-to-Digital Converter (ADC)</b> measures the voltage of a microphone signal thousands of times per second (<b>Sampling</b>) and records each measurement as a binary integer (<b>Quantization</b>).</p>' +
+'<ul>' +
+'<li><b>Sampling Rate (Hz / kHz):</b> Number of samples captured per second. Common rates: <b>8 kHz</b> (telephone), <b>11.025 / 22.05 kHz</b> (voice narration), <b>44.1 kHz</b> (Audio CD), <b>48 kHz</b> (digital video &amp; broadcast).</li>' +
+'<li><b>Nyquist Theorem:</b> Sampling rate must be at least <b>2&times; the highest audio frequency</b> (<code>f_s &ge; 2 &times; f_max</code>) to prevent aliasing distortion.</li>' +
+'<li><b>Bit Depth (Sample Size):</b> Bits per sample—<b>8-bit</b> (256 levels), <b>16-bit</b> (65,536 levels, CD quality), <b>24-bit</b> (16.7M levels, studio mastering).</li>' +
+'<li><b>Channels:</b> <b>Mono</b> (1 channel) vs. <b>Stereo</b> (2 channels, Left &amp; Right).</li>' +
+'</ul>' +
+
+'<h2>3. Worked Digital Audio Size Calculation</h2>' +
+c('Formula:\nFile Size (Bytes) = Sampling Rate (Hz) * (Bit Depth / 8) * Channels * Time (sec)\n\nExample: 30 seconds of 44.1 kHz, 16-bit Stereo Audio\nSize = 44,100 * (16 / 8) * 2 * 30 = 5,292,000 Bytes (~5.05 MB)',
+  '30 seconds of uncompressed CD-quality stereo audio requires 5.05 MB.',
+  'Digital Audio Storage Formula') +
+
+pc(
+  ['<b>Captures any real sound:</b> Human voice, acoustic instruments, ambient nature and sound effects are recorded faithfully.',
+   '<b>Consistent playback everywhere:</b> Sounds identical across all PCs, phones and browsers without relying on synthesizer chips.',
+   '<b>Precision studio control:</b> Supports exact waveform trimming, noise reduction, EQ and compression.'],
+  ['<b>Large file sizes:</b> Uncompressed digital audio consumes ~10 MB per minute in stereo.',
+   '<b>Limited musical re-arrangement:</b> Individual instruments or wrong notes cannot be easily separated after mixing.',
+   '<b>Bandwidth sensitivity:</b> Requires lossy compression (MP3/AAC) for smooth web streaming.']
+)
+);
+
+/* TOPIC 6: MIDI AUDIO & MIDI VS DIGITAL AUDIO */
+add('Unit II','6. MIDI Audio & MIDI vs. Digital Audio (Deep Dive)',
+'<h2>1. What Is MIDI?</h2>' +
+'<p><b>MIDI (Musical Instrument Digital Interface)</b> is an industry-standard communications protocol and file format (<code>.mid, .midi</code>) developed in 1983 that allows electronic musical instruments (synthesizers, digital pianos, drum machines) and computers to communicate.</p>' +
+'<div class="note"><b>Crucial Distinction:</b> A MIDI file <b>does NOT contain any recorded sound waves</b>. Instead, it is a compact list of <b>event commands</b> (like digital sheet music) telling a synthesizer <i>which note to play, when to press it, how hard (velocity), how long to hold it, and which instrument sound (patch) to use</i> across 16 channels.</div>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="30" width="175" height="115" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="107" y="58" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">MIDI Controller / File</text>' +
+'<text x="107" y="80" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#333">Ch 1: Piano (Patch 0)</text>' +
+'<text x="107" y="98" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#333">Note On: C4, Vel 100</text>' +
+'<text x="107" y="116" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#333">Note Off: C4 (+500ms)</text>' +
+'<line x1="195" y1="87" x2="255" y2="87" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<text x="225" y="77" text-anchor="middle" font-size="10" font-weight="bold" fill="#1f6b33">Bytes</text>' +
+'<rect x="255" y="30" width="235" height="115" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="372" y="58" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Synthesizer / SoundFont Engine</text>' +
+'<text x="372" y="80" text-anchor="middle" font-size="10.5" fill="#333">Reads General MIDI (GM) Patch Table</text>' +
+'<text x="372" y="98" text-anchor="middle" font-size="10.5" fill="#333">Generates Waveform in Real Time</text>' +
+'<text x="372" y="116" text-anchor="middle" font-size="10.5" fill="#333">(Quality depends on local Synth!)</text>' +
+'<line x1="490" y1="87" x2="550" y2="87" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="550" y="42" width="180" height="90" rx="8" fill="#2f8d46"/>' +
+'<text x="640" y="75" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">DAC &amp; Speakers</text>' +
+'<text x="640" y="96" text-anchor="middle" font-size="10.5" fill="#e8f5ec">Outputs Synthesized Music</text>' +
+'<text x="375" y="180" text-anchor="middle" font-size="12" fill="#555">MIDI Playback Pipeline: Compact Event Messages (~30 KB) &rarr; Real-Time Synthesis &rarr; Audio Output</text>' +
+'</svg>' +
+'<figcaption>Figure 2.6: How MIDI translates compact performance messages into real-time synthesized audio using a sound card or SoundFont.</figcaption>' +
+'</figure>' +
+
+'<h2>2. General MIDI (GM) Standard &amp; Message Example</h2>' +
+'<p>To ensure a MIDI song plays the right instruments on different computers, the <b>General MIDI (GM)</b> specification standardizes <b>128 instrument patches</b> (e.g., Patch 1 = Acoustic Grand Piano, Patch 41 = Violin, Patch 57 = Trumpet) across 16 simultaneous channels (with Channel 10 reserved for percussion).</p>' +
+
+c('MIDI Event Stream Example (3 Bytes per Note Message):\n' +
+  '  [0x90, 0x3C, 0x64] -> Channel 1 Note ON : Middle C (60), Velocity 100 (Loud)\n' +
+  '  [0x80, 0x3C, 0x00] -> Channel 1 Note OFF: Middle C (60) released\n' +
+  '  [0xC0, 0x28]       -> Channel 1 Program Change: Switch instrument to Violin (#40)\n\n' +
+  'File Size Comparison for a 3-Minute Instrumental Song:\n' +
+  '  Uncompressed WAV (16-bit 44.1kHz Stereo) = ~30,240 KB (30.2 MB)\n' +
+  '  Standard MIDI File (.mid)                = ~25 KB (1,200x smaller!)',
+  'MIDI uses ~25 KB vs. 30.2 MB for WAV—ideal when bandwidth/RAM are scarce.',
+  'MIDI Protocol Messages & File Size Comparison') +
+
+'<h2>3. Complete Comparison: Digital Audio vs. MIDI</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Feature</th><th>Digital Audio (WAV, MP3, AAC)</th><th>MIDI Audio (.MID)</th></tr>' +
+'<tr><td><b>Nature of Data</b></td><td>Actual recorded sound waveforms (samples)</td><td>Musical performance instructions (note/tempo/patch)</td></tr>' +
+'<tr><td><b>File Size</b></td><td>Large (1 MB to 10 MB per minute)</td><td>Extremely tiny (10 KB to 50 KB per song)</td></tr>' +
+'<tr><td><b>Spoken Voice / Vocals</b></td><td><b>Yes</b>—records speech, singing, and any noise</td><td><b>No</b>—cannot store human speech or real sound effects</td></tr>' +
+'<tr><td><b>Playback Consistency</b></td><td><b>100% consistent</b> on every device</td><td><b>Variable</b>—depends on user\'s sound card / SoundFont quality</td></tr>' +
+'<tr><td><b>Musical Editing</b></td><td>Hard to change tempo/key without pitch distortion</td><td>Effortless—change tempo, key, single notes, or instruments</td></tr>' +
+'<tr><td><b>Web Browser Support</b></td><td>Native in all HTML5 browsers (<code>&lt;audio&gt;</code>)</td><td>Requires Web MIDI API or JS SoundFont synthesizer</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Ultra-compact file sizes:</b> Up to 1,000&times; smaller than digital audio—loads instantaneously even on slow links.',
+   '<b>Complete musical flexibility:</b> Tempo, musical key, volume per track and instrument patches can be changed dynamically in real time (great for adaptive video game music).',
+   '<b>Easy note-level editing:</b> Individual wrong notes can be dragged and corrected in a piano-roll sequencer.'],
+  ['<b>Cannot play spoken voice or real sound effects:</b> Completely useless for narration, interviews, explosions or natural ambience.',
+   '<b>Inconsistent playback across devices:</b> Sounds realistic on a workstation with a high-end SoundFont, but cheap/tinny on basic built-in synthesizers.',
+   '<b>Limited native web support:</b> Standard HTML5 <code>&lt;audio&gt;</code> tags do not directly play <code>.mid</code> files without third-party JS libraries.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit II (In-Depth)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with Diagrams, Examples, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Multimedia Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

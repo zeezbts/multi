@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimedia Tutorial: Unit III In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Multimedia Tutorial &mdash; Unit III Deep Dive</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Formula / Code Example')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result / Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: DIGITAL AUDIO IN DEPTH */
+add('Unit III','1. Digital Audio (Deep Dive, Pipeline & Math)',
+'<h2>1. Core Concept: What Is Digital Audio?</h2>' +
+'<p>Sound in the physical world is a continuous <b>analog pressure wave</b> travelling through air. Because computers only store and process discrete binary numbers (<code>0</code>s and <code>1</code>s), continuous sound waves must be converted into digital numbers before a multimedia project can store, edit, compress, or play them.</p>' +
+'<p><b>Digital Audio</b> is an exact numerical representation of a real sound waveform captured at regular time intervals (<b>Sampling</b>) and rounded to discrete amplitude levels (<b>Quantization</b>).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="10" y="65" width="120" height="70" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="70" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">Analog Sound</text>' +
+'<text x="70" y="114" text-anchor="middle" font-size="11" fill="#333">Mic / Pressure Wave</text>' +
+'<line x1="130" y1="100" x2="170" y2="100" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="175" y="45" width="175" height="110" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="262" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">ADC (Digitization)</text>' +
+'<text x="262" y="93" text-anchor="middle" font-size="11" fill="#333">1. Anti-Alias Low-Pass Filter</text>' +
+'<text x="262" y="112" text-anchor="middle" font-size="11" fill="#333">2. Sampling (Time &rarr; Hz)</text>' +
+'<text x="262" y="131" text-anchor="middle" font-size="11" fill="#333">3. Quantization (Bits)</text>' +
+'<line x1="350" y1="100" x2="390" y2="100" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="395" y="65" width="135" height="70" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="462" y="95" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">Digital Storage</text>' +
+'<text x="462" y="114" text-anchor="middle" font-size="11" fill="#333">PCM Bits / WAV / MP3</text>' +
+'<line x1="530" y1="100" x2="570" y2="100" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="575" y="55" width="175" height="90" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="662" y="83" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">DAC &amp; Playback</text>' +
+'<text x="662" y="103" text-anchor="middle" font-size="11" fill="#333">Reconstructs Smooth Wave</text>' +
+'<text x="662" y="121" text-anchor="middle" font-size="11" fill="#333">&rarr; Amplifier &amp; Speaker</text>' +
+'<text x="380" y="195" text-anchor="middle" font-size="12" fill="#555">End-to-End Digital Audio Pipeline: Analog &rarr; ADC &rarr; Binary File &rarr; DAC &rarr; Speaker</text>' +
+'</svg>' +
+'<figcaption>Figure 3.1: Complete Analog-to-Digital (ADC) and Digital-to-Analog (DAC) conversion pipeline.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Three Pillars of Digital Audio Quality</h2>' +
+'<h3 class="s">A. Sampling Rate &amp; Nyquist-Shannon Theorem</h3>' +
+'<p><b>Sampling rate</b> is the number of discrete amplitude snapshots taken per second, measured in <b>Hertz (Hz)</b> or <b>kilohertz (kHz)</b>.</p>' +
+'<div class="note"><b>Nyquist-Shannon Sampling Theorem:</b> To accurately reconstruct an analog signal without distortion, the sampling frequency (<i>f<sub>s</sub></i>) must be <b>at least twice</b> the highest frequency component (<i>f<sub>max</sub></i>) present in the signal:<br><code>f_s &ge; 2 &times; f_max</code></div>' +
+'<ul>' +
+'<li><b>Why 44.1 kHz for CDs?</b> Human hearing spans roughly <b>20 Hz to 20,000 Hz (20 kHz)</b>. Twice 20 kHz is 40 kHz, plus a 4.1 kHz safety guard band for anti-aliasing filters = <b>44.1 kHz</b>.</li>' +
+'<li><b>Aliasing:</b> If you sample too slowly (e.g., sampling a 15 kHz tone at 20 kHz), high frequencies fold back as fake low-pitched rumble called <b>aliasing distortion</b>.</li>' +
+'</ul>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 740 210" xmlns="http://www.w3.org/2000/svg">' +
+'<line x1="60" y1="105" x2="700" y2="105" stroke="#888" stroke-width="1.5"/>' +
+'<line x1="60" y1="20" x2="60" y2="190" stroke="#888" stroke-width="1.5"/>' +
+'<text x="30" y="35" font-size="11" fill="#555">+Amp</text>' +
+'<text x="30" y="185" font-size="11" fill="#555">-Amp</text>' +
+'<text x="665" y="122" font-size="11" fill="#555">Time (t)</text>' +
+'<path d="M 60 105 Q 140 15, 220 105 T 380 105 T 540 105 T 700 105" fill="none" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polyline points="60,105 100,105 100,60 140,60 140,60 180,60 180,105 220,105 220,150 260,150 260,150 300,150 300,105 340,105 340,60 380,60 380,60 420,60 420,105 460,105 460,150 500,150 500,150 540,150 540,105 580,105 580,60 620,60 620,60 660,60 660,105" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4,2"/>' +
+'<circle cx="60" cy="105" r="4" fill="#c0392b"/><circle cx="100" cy="60" r="4" fill="#c0392b"/><circle cx="140" cy="60" r="4" fill="#c0392b"/><circle cx="180" cy="60" r="4" fill="#c0392b"/><circle cx="220" cy="105" r="4" fill="#c0392b"/><circle cx="260" cy="150" r="4" fill="#c0392b"/><circle cx="300" cy="150" r="4" fill="#c0392b"/><circle cx="340" cy="150" r="4" fill="#c0392b"/><circle cx="380" cy="105" r="4" fill="#c0392b"/><circle cx="420" cy="60" r="4" fill="#c0392b"/><circle cx="460" cy="60" r="4" fill="#c0392b"/><circle cx="500" cy="60" r="4" fill="#c0392b"/><circle cx="540" cy="105" r="4" fill="#c0392b"/><circle cx="580" cy="150" r="4" fill="#c0392b"/><circle cx="620" cy="150" r="4" fill="#c0392b"/><circle cx="660" cy="150" r="4" fill="#c0392b"/>' +
+'<text x="380" y="202" text-anchor="middle" font-size="12" fill="#555">Green Curve = Continuous Analog Wave | Red Dots &amp; Steps = Discrete Quantized Samples</text>' +
+'</svg>' +
+'<figcaption>Figure 3.2: Sampling divides time into fixed intervals; Quantization rounds wave height to discrete bit levels (creating staircase steps).</figcaption>' +
+'</figure>' +
+
+'<h3 class="s">B. Bit Depth (Sample Size) &amp; Quantization Error</h3>' +
+'<p><b>Bit depth</b> defines how many bits store the height (amplitude) of each individual sample. More bits yield finer amplitude steps and higher <b>Dynamic Range</b> (ratio between loudest and quietest sound):</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Bit Depth</th><th>Amplitude Steps (2<sup>n</sup>)</th><th>Dynamic Range (~6 dB/bit)</th><th>Quality &amp; Usage</th></tr>' +
+'<tr><td><b>8-bit</b></td><td>256 steps</td><td>~48 dB</td><td>Audible background hiss (quantization noise); telephony &amp; simple voice</td></tr>' +
+'<tr><td><b>16-bit</b></td><td>65,536 steps</td><td>~96 dB</td><td>Standard Audio CD quality; clean, virtually noise-free for playback</td></tr>' +
+'<tr><td><b>24-bit</b></td><td>16,777,216 steps</td><td>~144 dB</td><td>Professional studio recording &amp; mastering (gives extra headroom)</td></tr>' +
+'</table></div>' +
+
+'<h3 class="s">C. Channels (Mono vs. Stereo)</h3>' +
+'<ul>' +
+'<li><b>Mono (1 channel):</b> Single audio stream; ideal for voice narration, podcasts and UI clicks (cuts file size in half).</li>' +
+'<li><b>Stereo (2 channels — Left &amp; Right):</b> Creates spatial depth and directionality; essential for music and cinematic effects.</li>' +
+'</ul>' +
+
+'<h2>3. Worked Numerical Examples</h2>' +
+c('Formula:\nFile Size (Bytes) = Sampling Rate (Hz) * (Bit Depth / 8) * Channels * Duration (seconds)\nBit Rate (bps)    = Sampling Rate (Hz) * Bit Depth * Channels\n\nExample A: 1 minute (60 s) of Red Book CD-Quality Stereo Music (44.1 kHz, 16-bit, 2 ch)\nBit Rate  = 44,100 * 16 * 2 = 1,411,200 bps (1,411.2 kbps)\nFile Size = 44,100 * (16/8) * 2 * 60 = 10,584,000 Bytes = 10.09 MB\n\nExample B: 1 minute (60 s) of Voice Narration (22.05 kHz, 8-bit, Mono)\nBit Rate  = 22,050 * 8 * 1 = 176,400 bps (176.4 kbps)\nFile Size = 22,050 * (8/8) * 1 * 60 = 1,323,000 Bytes = 1.26 MB (87.5% smaller!)',
+'CD Music (1 min)  = 10.09 MB\nVoice Mono (1 min)=  1.26 MB', 'Audio Storage & Bit Rate Calculation') +
+
+'<h2>4. Digital Audio Editing Operations</h2>' +
+'<ul>' +
+'<li><b>Trimming:</b> Removing silent "dead air" at the start and end of recordings so sound triggers instantly.</li>' +
+'<li><b>Splicing &amp; Assembly:</b> Cutting out coughs, stumbles and breaths, and joining clean takes.</li>' +
+'<li><b>Volume Leveling (Normalization):</b> Scaling peak amplitude so all clips share consistent loudness without clipping.</li>' +
+'<li><b>Fade-In / Fade-Out:</b> Smoothly ramping volume up at the start and down at the end to eliminate harsh clicks.</li>' +
+'<li><b>Equalization (EQ) &amp; Noise Reduction:</b> Boosting vocal clarity (1–4 kHz) and filtering out low-frequency hum (50/60 Hz).</li>' +
+'<li><b>Time Stretching &amp; Pitch Shifting:</b> Changing clip duration without altering pitch (or vice versa) to fit exact animation timings.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Universal realism:</b> Captures any real-world sound—human speech, singing, acoustic instruments, nature and explosions.',
+   '<b>Device-independent playback:</b> Sounds identical across smartphones, PCs, TVs and browsers regardless of sound card hardware.',
+   '<b>Rich DSP editing:</b> Supports precision waveform editing, reverb, EQ, compression and noise removal.'],
+  ['<b>Huge uncompressed file sizes:</b> Roughly 10 MB per minute for CD-quality stereo audio, straining storage and bandwidth.',
+   '<b>Inflexible musical editing:</b> You cannot easily change a single wrong piano note or switch instruments once mixed.',
+   '<b>Quality loss on downsampling:</b> Once recorded at a low rate or bit depth, lost high frequencies cannot be recovered.']
+)
+);
+
+/* TOPIC 2: MULTIMEDIA SYSTEM SOUNDS */
+add('Unit III','2. Multimedia System Sounds (Deep Dive)',
+'<h2>1. Definition &amp; Role in Human-Computer Interaction</h2>' +
+'<p><b>Multimedia System Sounds</b> are short, pre-configured digital audio cues built into an operating system (Windows, macOS, Linux, Android, iOS) or application framework that trigger automatically in response to specific system states or user interactions.</p>' +
+'<p>In user-interface design, these brief non-speech audio cues are known as <b>Earcons</b> (abstract musical tones) or <b>Auditory Icons</b> (everyday real-world sounds like crumpling paper for deleting a file).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="15" y="55" width="145" height="65" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="87" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">User / OS Event</text>' +
+'<text x="87" y="102" text-anchor="middle" font-size="11" fill="#333">Click, Error, USB, Mail</text>' +
+'<line x1="160" y1="87" x2="205" y2="87" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="210" y="55" width="155" height="65" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="287" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">OS Event Dispatcher</text>' +
+'<text x="287" y="102" text-anchor="middle" font-size="11" fill="#333">Maps Event &rarr; Sound ID</text>' +
+'<line x1="365" y1="87" x2="410" y2="87" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="415" y="45" width="150" height="85" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="490" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">System Sound Bank</text>' +
+'<text x="490" y="94" text-anchor="middle" font-size="10" fill="#333">Windows: C:\\Windows\\Media</text>' +
+'<text x="490" y="110" text-anchor="middle" font-size="10" fill="#333">macOS: /System/Library/Sounds</text>' +
+'<line x1="565" y1="87" x2="605" y2="87" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="610" y="55" width="115" height="65" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="667" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Audio Mixer</text>' +
+'<text x="667" y="102" text-anchor="middle" font-size="11" fill="#333">Low-Latency Play</text>' +
+'<text x="370" y="165" text-anchor="middle" font-size="12" fill="#555">Event-Driven Architecture of Operating System &amp; Application Sound Alerts</text>' +
+'</svg>' +
+'<figcaption>Figure 3.3: How OS and multimedia authoring environments map UI events to short cached system sound files.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Categories &amp; Real-World Examples</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Category</th><th>Trigger Event</th><th>Real-World Examples</th></tr>' +
+'<tr><td><b>Lifecycle Cues</b></td><td>System boot, login, sleep or shutdown</td><td>Windows startup chime, macOS boot chord, PlayStation console startup</td></tr>' +
+'<tr><td><b>Alert &amp; Error Beeps</b></td><td>Invalid action, dialog popup, low battery</td><td>Windows <i>Critical Stop</i>, macOS <i>Sosumi / Basso</i>, ATM invalid PIN beep</td></tr>' +
+'<tr><td><b>Notification Chimes</b></td><td>Background message or status change</td><td>Incoming email whoosh, calendar reminder ding, USB device connect/disconnect</td></tr>' +
+'<tr><td><b>Tactile UI Feedback</b></td><td>Direct user manipulation of screen controls</td><td>Camera shutter click on screenshot, Trash/Recycle Bin paper crumple, keyboard tap</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Technical Requirements &amp; Best Practices</h2>' +
+'<ul>' +
+'<li><b>Ultra-Low Latency &amp; Small Size:</b> System sounds are typically stored as short uncompressed <code>.wav</code> or <code>.aiff</code> clips (50 KB – 300 KB) so they load into RAM instantly with zero decoding delay.</li>' +
+'<li><b>Duration Limit:</b> Keep interactive UI feedback sounds between <b>0.1 and 0.8 seconds</b>; longer sounds make an interface feel sluggish.</li>' +
+'<li><b>Consistency:</b> Use the same sound for the same action across the entire multimedia project (e.g., all "Next" buttons share one click sound).</li>' +
+'<li><b>Accessibility &amp; Redundancy:</b> Never rely on sound alone for critical warnings—pair audio alerts with visual banners or flashes for deaf/hard-of-hearing users and muted devices.</li>' +
+'</ul>' +
+
+'<h2>4. Code Example: Triggering UI Sound Feedback in Web Multimedia</h2>' +
+c('const clickSfx = new Audio("ui-click.wav");\nclickSfx.preload = "auto";\n\nfunction playSystemClick() {\n  clickSfx.currentTime = 0; // Rewind so rapid clicks do not skip\n  clickSfx.play().catch(() => {}); // Gracefully ignore if browser blocks autoplay\n}', undefined, 'JavaScript Low-Latency UI Sound') +
+
+pc(
+  ['<b>Instant user confirmation:</b> Confirms button presses, touch-screen taps and task completion without requiring visual focus.',
+   '<b>Hands-free / eyes-free alerts:</b> Notifies users of errors, incoming messages or background completion while looking elsewhere.',
+   '<b>Improves perceived responsiveness:</b> Tactile audio cues make kiosks, games and mobile apps feel faster and more intuitive.'],
+  ['<b>Alert fatigue &amp; annoyance:</b> Overusing beeps or playing loud, repetitive chimes quickly frustrates users.',
+   '<b>Environment sensitivity:</b> Disruptive in classrooms, libraries, offices and hospitals if not easily muted.',
+   '<b>Inaccessible alone:</b> Completely missed by hearing-impaired users or devices with muted speakers.']
+)
+);
+
+/* TOPIC 3: AUDIO FILE FORMATS */
+add('Unit III','3. Audio File Formats (Deep Dive & Compression)',
+'<h2>1. How Audio Formats Work: Container vs. Codec</h2>' +
+'<p>An <b>audio file format</b> defines how digital audio samples (and metadata like artist, title, sample rate and album art) are structured on disk. Audio formats are divided into three distinct classes based on how they handle data size:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 235" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="275" y="10" width="200" height="42" rx="8" fill="#2f8d46"/>' +
+'<text x="375" y="36" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Audio File Formats</text>' +
+'<line x1="375" y1="52" x2="375" y2="75" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="125" y1="75" x2="625" y2="75" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="125" y1="75" x2="125" y2="95" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="375" y1="75" x2="375" y2="95" stroke="#2f8d46" stroke-width="2"/>' +
+'<line x1="625" y1="75" x2="625" y2="95" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="20" y="95" width="210" height="125" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="125" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">1. Uncompressed (PCM)</text>' +
+'<text x="125" y="138" text-anchor="middle" font-size="11" fill="#333">100% Original Samples</text>' +
+'<text x="125" y="156" text-anchor="middle" font-size="11" fill="#333">Size: ~10 MB / min</text>' +
+'<text x="125" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">WAV, AIFF, AU</text>' +
+'<text x="125" y="198" text-anchor="middle" font-size="10" fill="#555">Editing, Mastering, SFX</text>' +
+'<rect x="270" y="95" width="210" height="125" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="375" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">2. Lossless Compressed</text>' +
+'<text x="375" y="138" text-anchor="middle" font-size="11" fill="#333">Bit-Exact (Like ZIP)</text>' +
+'<text x="375" y="156" text-anchor="middle" font-size="11" fill="#333">Size: ~5–6 MB / min</text>' +
+'<text x="375" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">FLAC, ALAC, APE</text>' +
+'<text x="375" y="198" text-anchor="middle" font-size="10" fill="#555">Archival, Hi-Fi Audio</text>' +
+'<rect x="520" y="95" width="210" height="125" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="625" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">3. Lossy Compressed</text>' +
+'<text x="625" y="138" text-anchor="middle" font-size="11" fill="#333">Perceptual Coding</text>' +
+'<text x="625" y="156" text-anchor="middle" font-size="11" fill="#333">Size: ~0.5–1.5 MB / min</text>' +
+'<text x="625" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#111">MP3, AAC, OGG, Opus</text>' +
+'<text x="625" y="198" text-anchor="middle" font-size="10" fill="#555">Web, Streaming, Mobile</text>' +
+'</svg>' +
+'<figcaption>Figure 3.4: Classification of digital audio formats by compression strategy and typical stereo file size per minute.</figcaption>' +
+'</figure>' +
+
+'<h2>2. How Lossy Perceptual Coding Works (Psychoacoustics)</h2>' +
+'<p>Lossy codecs like <b>MP3</b> and <b>AAC</b> achieve up to <b>10:1 file size reduction</b> using a <b>psychoacoustic model</b> of human hearing:</p>' +
+'<ul>' +
+'<li><b>Frequency Masking:</b> When a loud sound occurs at one frequency (e.g., a bass drum at 100 Hz), quieter sounds at nearby frequencies become inaudible to the human ear and are discarded.</li>' +
+'<li><b>Temporal Masking:</b> Immediately before and after a sharp loud sound, the ear momentarily cannot hear softer sounds.</li>' +
+'<li><b>Threshold of Hearing:</b> Frequencies below 20 Hz or above ~16–20 kHz are stripped out or allocated fewer bits.</li>' +
+'</ul>' +
+
+'<h2>3. Detailed Format Comparison Table</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Format</th><th>Developer / Standard</th><th>Compression</th><th>Key Characteristics &amp; Best Use Case</th></tr>' +
+'<tr><td><b>WAV</b> (<code>.wav</code>)</td><td>Microsoft &amp; IBM (RIFF)</td><td>Uncompressed (PCM)</td><td>Exact waveform storage; zero CPU decoding overhead; ideal for audio editing and short UI sound effects.</td></tr>' +
+'<tr><td><b>AIFF</b> (<code>.aiff</code>)</td><td>Apple (IFF)</td><td>Uncompressed (PCM)</td><td>Mac equivalent of WAV; big-endian byte order; standard in macOS/Logic Pro studio workflows.</td></tr>' +
+'<tr><td><b>FLAC</b> (<code>.flac</code>)</td><td>Xiph.Org (Open Source)</td><td>Lossless (40–50% smaller)</td><td>Reconstructs bit-for-bit identical PCM audio; supports metadata tags; ideal for master archives.</td></tr>' +
+'<tr><td><b>ALAC</b> (<code>.m4a</code>)</td><td>Apple</td><td>Lossless (40–50% smaller)</td><td>Apple Lossless Audio Codec; native lossless format across iOS, macOS and Apple Music.</td></tr>' +
+'<tr><td><b>MP3</b> (<code>.mp3</code>)</td><td>MPEG-1 Audio Layer III</td><td>Lossy (128–320 kbps)</td><td>Most universally supported audio format on Earth; older compression math than AAC/Opus.</td></tr>' +
+'<tr><td><b>AAC</b> (<code>.aac/.m4a</code>)</td><td>MPEG-2 / MPEG-4</td><td>Lossy (96–256 kbps)</td><td>Superior sound quality to MP3 at identical bit rates; default for YouTube, iOS and Bluetooth.</td></tr>' +
+'<tr><td><b>OGG Vorbis / Opus</b></td><td>Xiph.Org (Open Source)</td><td>Lossy (64–192 kbps)</td><td>Royalty-free open web formats; <b>Opus</b> offers ultra-low latency for VoIP, WebRTC and HTML5 games.</td></tr>' +
+'<tr><td><b>MIDI</b> (<code>.mid</code>)</td><td>MIDI Manufacturers Assoc.</td><td>Event-based (Not audio)</td><td>Stores musical note/instrument commands rather than sound waves; tiny (~10–50 KB per song).</td></tr>' +
+'</table></div>' +
+
+'<h2>4. Red Book Audio Standard</h2>' +
+'<div class="note"><b>Red Book Standard (ISO/IEC 60908):</b> Defines commercial Audio CD specifications: <b>16-bit linear PCM</b>, <b>44.1 kHz sampling rate</b>, <b>2-channel stereo</b>, yielding <b>1,411.2 kbps</b> (176.4 KB/s).</div>' +
+
+pc(
+  ['<b>Uncompressed (WAV/AIFF):</b> Zero quality loss, zero decoding CPU lag, and ideal for multi-generation studio editing.',
+   '<b>Lossless (FLAC/ALAC):</b> Cuts storage nearly in half while preserving 100% original studio fidelity.',
+   '<b>Lossy (MP3/AAC/Opus):</b> Shrinks files by 85–95%, enabling fast web streaming and mobile downloads.'],
+  ['<b>Uncompressed:</b> Massive file sizes make web streaming and mobile distribution impractical.',
+   '<b>Lossless:</b> Still 4&times; to 8&times; larger than MP3/AAC; limited native support in older legacy software.',
+   '<b>Lossy:</b> Permanently discards audio data; re-encoding an MP3 into another MP3 causes severe <b>generation loss</b>.']
+)
+);
+
+/* TOPIC 4: VAUGHAN'S LAW OF MULTIMEDIA MINIMUMS */
+add('Unit III','4. Vaughan\'s Law of Multimedia Minimums (Deep Dive)',
+'<h2>1. Formal Statement of the Law</h2>' +
+'<p>Coined by multimedia pioneer and author <b>Tay Vaughan</b> (<i>Multimedia: Making It Work</i>), <b>Vaughan\'s Law of Multimedia Minimums</b> provides a practical engineering rule for balancing media fidelity against real-world hardware, storage and bandwidth limits.</p>' +
+
+'<div class="note"><b>Vaughan\'s Law of Multimedia Minimums:</b><br>"There is an acceptable minimum level of adequacy that will satisfy the audience, even when that level may not be the best that technology, money, or time and effort can buy."</div>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg">' +
+'<line x1="80" y1="180" x2="680" y2="180" stroke="#666" stroke-width="2"/>' +
+'<line x1="80" y1="25" x2="80" y2="180" stroke="#666" stroke-width="2"/>' +
+'<text x="380" y="208" text-anchor="middle" font-size="12" font-weight="bold" fill="#444">Technical Quality &amp; File Size (Bit Rate / Sample Rate) &rarr;</text>' +
+'<text x="28" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#444" transform="rotate(-90,28,105)">Audience Satisfaction</text>' +
+'<rect x="82" y="26" width="168" height="153" fill="#fdecea" opacity="0.65"/>' +
+'<rect x="250" y="26" width="150" height="153" fill="#e8f5ec" opacity="0.85"/>' +
+'<rect x="400" y="26" width="275" height="153" fill="#fff8e6" opacity="0.65"/>' +
+'<path d="M 80 175 Q 180 165, 260 65 T 420 42 L 675 38" fill="none" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="260" y1="25" x2="260" y2="180" stroke="#1f6b33" stroke-width="2" stroke-dasharray="5,4"/>' +
+'<circle cx="260" cy="65" r="6" fill="#1f6b33"/>' +
+'<text x="165" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Unacceptable Zone</text>' +
+'<text x="165" y="126" text-anchor="middle" font-size="10" fill="#555">Muddy / Distorted</text>' +
+'<text x="325" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Vaughan\'s Sweet Spot</text>' +
+'<text x="325" y="111" text-anchor="middle" font-size="10" fill="#333">Minimum Adequacy</text>' +
+'<text x="535" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">Over-Engineered Zone</text>' +
+'<text x="535" y="111" text-anchor="middle" font-size="10" fill="#555">Wasted Bandwidth &amp; RAM</text>' +
+'</svg>' +
+'<figcaption>Figure 3.5: Diminishing returns curve illustrating Vaughan\'s Law—past the adequacy threshold, massive increases in file size yield almost zero perceptual improvement.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Why Vaughan\'s Law Matters in Multimedia Design</h2>' +
+'<ul>' +
+'<li><b>Hardware Playback Bottlenecks:</b> Mastering audio at 96 kHz / 24-bit studio quality is pointless if the end user plays your e-learning course through a cheap $5 laptop speaker or noisy classroom projector.</li>' +
+'<li><b>Content-Specific Thresholds:</b> Human speech sits primarily between 300 Hz and 3,400 Hz. Recording voice narration at <b>22.05 kHz, 16-bit mono</b> (or 64 kbps MP3/AAC) sounds virtually indistinguishable from a 44.1 kHz stereo file while using <b>75% to 90% less storage</b>.</li>' +
+'<li><b>Bandwidth &amp; Latency Protection:</b> Smaller files load faster, prevent buffering stalls on mobile networks, and keep animations synchronized on older computers.</li>' +
+'</ul>' +
+
+'<h2>3. Practical Examples Across Media Types</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Scenario</th><th>Over-Engineered Choice (Wasteful)</th><th>Vaughan\'s Minimum Adequacy Choice</th><th>Savings &amp; Result</th></tr>' +
+'<tr><td><b>E-Learning Voiceover</b></td><td>44.1 kHz, 16-bit Stereo WAV (10.1 MB/min)</td><td>22.05 kHz, 16-bit Mono / 64 kbps AAC (0.48 MB/min)</td><td><b>95% smaller</b>; crisp, clear speech on any device</td></tr>' +
+'<tr><td><b>Public Airport Kiosk</b></td><td>Lossless FLAC symphony track</td><td>128 kbps Stereo MP3</td><td>In a noisy terminal, audience hears zero difference</td></tr>' +
+'<tr><td><b>Mobile App Button Click</b></td><td>48 kHz 24-bit stereo clip (1.2 MB)</td><td>22.05 kHz 16-bit mono WAV (40 KB)</td><td><b>30&times; faster</b> RAM load with zero tactile difference</td></tr>' +
+'</table></div>' +
+
+'<h2>4. How to Apply Vaughan\'s Law in Production</h2>' +
+'<ol>' +
+'<li>Always capture and edit your <b>master files at high quality</b> first.</li>' +
+'<li>Export test copies at progressively lower sampling rates or bit rates.</li>' +
+'<li>Play them on the <b>actual target delivery hardware</b> (not studio headphones) to a test audience.</li>' +
+'<li>Identify the exact setting where quality degradation becomes noticeable, then step <b>one notch back up</b>.</li>' +
+'</ol>' +
+
+pc(
+  ['<b>Dramatically reduces file sizes &amp; bandwidth:</b> Speeds up downloads, reduces server costs and prevents streaming buffering.',
+   '<b>Improves system responsiveness:</b> Frees up RAM and CPU cycles for graphics, video and interactive logic.',
+   '<b>Saves production time &amp; budget:</b> Avoids wasting money on ultra-high specs the target audience cannot even perceive.'],
+  ['<b>Risk of cutting too far:</b> Aggressive compression can introduce metallic artifacts, hiss or muffled speech if not tested properly.',
+   '<b>Poor future-proofing:</b> If you overwrite master files with low-bitrate exports, you cannot upgrade quality later for better displays/speakers.',
+   '<b>Subjective threshold:</b> Audiophiles or music-focused apps have a much higher adequacy threshold than casual corporate training apps.']
+)
+);
+
+/* TOPIC 5: ADDING SOUND TO A MULTIMEDIA PROJECT */
+add('Unit III','5. Adding Sound to a Multimedia Project (Workflow & Integration)',
+'<h2>1. Seven-Step Audio Integration Workflow</h2>' +
+'<p>Integrating audio into a multimedia project requires systematic planning from storyboard to final hardware testing so sound enhances usability rather than breaking performance.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 180" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="10" y="30" width="95" height="65" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="57" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1. Formats</text>' +
+'<text x="57" y="73" text-anchor="middle" font-size="9.5" fill="#333">Check Engine</text>' +
+'<line x1="105" y1="62" x2="117" y2="62" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="117" y="30" width="95" height="65" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="164" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">2. Hardware</text>' +
+'<text x="164" y="73" text-anchor="middle" font-size="9.5" fill="#333">Target Speakers</text>' +
+'<line x1="212" y1="62" x2="224" y2="62" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="224" y="30" width="95" height="65" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="271" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">3. Sound Map</text>' +
+'<text x="271" y="73" text-anchor="middle" font-size="9.5" fill="#333">Voice/Music/SFX</text>' +
+'<line x1="319" y1="62" x2="331" y2="62" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="331" y="30" width="95" height="65" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="378" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">4. Triggers</text>' +
+'<text x="378" y="73" text-anchor="middle" font-size="9.5" fill="#333">Where &amp; When</text>' +
+'<line x1="426" y1="62" x2="438" y2="62" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="438" y="30" width="95" height="65" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="485" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">5. Acquire</text>' +
+'<text x="485" y="73" text-anchor="middle" font-size="9.5" fill="#333">Record / License</text>' +
+'<line x1="533" y1="62" x2="545" y2="62" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="545" y="30" width="95" height="65" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
+'<text x="592" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">6. Optimize</text>' +
+'<text x="592" y="73" text-anchor="middle" font-size="9.5" fill="#333">Edit &amp; Compress</text>' +
+'<line x1="640" y1="62" x2="652" y2="62" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="652" y="30" width="88" height="65" rx="6" fill="#2f8d46"/>' +
+'<text x="696" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">7. Test</text>' +
+'<text x="696" y="73" text-anchor="middle" font-size="9.5" fill="#e8f5ec">Sync &amp; Speed</text>' +
+'<text x="375" y="135" text-anchor="middle" font-size="12" fill="#555">7-Stage Sound Production &amp; Integration Pipeline in Multimedia Authoring</text>' +
+'</svg>' +
+'<figcaption>Figure 3.6: Sequential workflow for planning, acquiring, optimizing and testing audio in a multimedia application.</figcaption>' +
+'</figure>' +
+
+'<ol>' +
+'<li><b>Determine Compatible File Formats:</b> Identify which formats your authoring tool or target browsers natively decode (e.g., MP3/AAC + OGG fallback for HTML5; WAV for instant SFX).</li>' +
+'<li><b>Evaluate Target Playback Hardware:</b> Check whether users will listen on tiny mono laptop speakers, headphones, or public kiosks—and design for environments where speakers may be muted.</li>' +
+'<li><b>Define Sound Categories Needed:</b> Distinguish between <b>Content Audio</b> (narration, interviews, music tracks that carry information) and <b>Ambient / UI Audio</b> (background loops, button clicks, transitions).</li>' +
+'<li><b>Map Triggers &amp; Synchronization (Cue Sheet):</b> Specify exact start/stop events on your storyboard: <i>On Screen Enter</i>, <i>On Button Click</i>, <i>Loop Continuously</i>, or <i>Frame-Locked</i> to animation keyframes.</li>' +
+'<li><b>Acquire Audio Assets (Record vs. License):</b> Record original voiceovers in a treated quiet room, compose MIDI scores, or purchase royalty-free/Creative Commons tracks (always document copyright clearances).</li>' +
+'<li><b>Edit, Duck &amp; Optimize:</b> Normalize clip volumes, apply <b>audio ducking</b> (automatically lowering background music by 12–18 dB whenever a narrator speaks), and apply Vaughan\'s Law compression.</li>' +
+'<li><b>Test Synchronization &amp; Memory Load:</b> Test on the <b>slowest target computer</b> to ensure audio starts on time, loops without clicks, and stays in lip-sync with video.</li>' +
+'</ol>' +
+
+'<h2>2. Synchronization &amp; Audio Ducking Example</h2>' +
+c('<!-- HTML5 Multimedia Audio with Fallback, Mute Toggle & Ducking -->\n<audio id="bgMusic" src="ambient-loop.mp3" loop preload="auto"></audio>\n<audio id="voiceOver" src="lesson1-narration.mp3" preload="metadata"></audio>\n\n<button onclick="playLesson()">Start Lesson</button>\n<button onclick="toggleMute()">Mute / Unmute</button>\n\n<script>\n  const bg = document.getElementById("bgMusic");\n  const vo = document.getElementById("voiceOver");\n\n  function playLesson() {\n    bg.volume = 0.15; // Duck background music to 15% during narration\n    bg.play();\n    vo.play();\n    vo.onended = () => { bg.volume = 0.50; }; // Restore music when speech ends\n  }\n  function toggleMute() {\n    bg.muted = !bg.muted;\n    vo.muted = !vo.muted;\n  }\n<\/script>', undefined, 'HTML5 & JS Audio Ducking + Mute Control') +
+
+'<div class="warn"><b>Copyright &amp; Legal Check:</b> Never use commercial songs or movie sound clips without written permission or a valid royalty-free licence—even in educational or non-profit multimedia projects published online.</div>' +
+
+pc(
+  ['<b>Multi-sensory engagement &amp; retention:</b> Combining visual diagrams with spoken narration significantly boosts learner comprehension and memory.',
+   '<b>Emotional immersion &amp; pacing:</b> Background music and ambient soundscapes establish mood and keep users engaged.',
+   '<b>Accessibility for visual impairments:</b> Spoken audio narration allows visually impaired users to navigate and understand content.'],
+  ['<b>Increased memory, CPU &amp; bandwidth load:</b> Multiple simultaneous audio streams can cause stuttering on low-end devices.',
+   '<b>Browser autoplay restrictions:</b> Modern web browsers block unmuted auto-playing audio until the user clicks or taps the page.',
+   '<b>Licensing &amp; production overhead:</b> Recording clean voiceovers and clearing music copyrights adds time and cost.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit III (In-Depth)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with Diagrams, Examples, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Multimedia Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

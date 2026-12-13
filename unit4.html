@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimedia Tutorial: Unit IV In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Multimedia Tutorial &mdash; Unit IV Deep Dive</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Formula / Code Example')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result / Output</b><pre>'+e(out)+'</pre></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: POWER OF MOTION & PRINCIPLES OF ANIMATION */
+add('Unit IV','1. Power of Motion & Principles of Animation (Deep Dive)',
+'<h2>1. The Power of Motion in Multimedia</h2>' +
+'<p><b>Animation</b> transforms static text and graphics into dynamic visual stories. Human peripheral vision is evolutionarily wired to detect movement immediately—making animation the single strongest tool for guiding user attention, visualizing invisible processes (such as blood circulation, packet routing, or engine combustion), and providing tactile UI feedback.</p>' +
+
+'<h2>2. How Animation Works: Biological &amp; Perceptual Basis</h2>' +
+'<p>Animation is an optical illusion produced by flashing a rapid sequence of slightly altered still images (<b>frames</b>). Two human visual mechanisms make this illusion seamless:</p>' +
+'<ul>' +
+'<li><b>Persistence of Vision:</b> When light strikes the eye\'s retina, the chemical image lingers for roughly <b>1/25th of a second</b> after the stimulus disappears, bridging the dark gap between frames.</li>' +
+'<li><b>Phi Phenomenon (Apparent Motion):</b> When two adjacent lights or shapes flash in quick succession, the brain interprets them as a single object moving smoothly from point A to point B.</li>' +
+'</ul>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="15" y="25" width="120" height="115" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="75" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Frame 1 (t=0ms)</text>' +
+'<circle cx="75" cy="68" r="14" fill="#2f8d46"/>' +
+'<line x1="30" y1="128" x2="120" y2="128" stroke="#666" stroke-width="2"/>' +
+'<rect x="165" y="25" width="120" height="115" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="225" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Frame 2 (t=41ms)</text>' +
+'<ellipse cx="225" cy="94" rx="12" ry="16" fill="#2f8d46"/>' +
+'<line x1="180" y1="128" x2="270" y2="128" stroke="#666" stroke-width="2"/>' +
+'<rect x="315" y="25" width="120" height="115" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="375" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Frame 3 (Impact)</text>' +
+'<ellipse cx="375" cy="119" rx="20" ry="9" fill="#c0392b"/>' +
+'<line x1="330" y1="128" x2="420" y2="128" stroke="#666" stroke-width="2"/>' +
+'<text x="375" y="102" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">SQUASH</text>' +
+'<rect x="465" y="25" width="120" height="115" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="525" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Frame 4 (Rebound)</text>' +
+'<ellipse cx="525" cy="92" rx="11" ry="17" fill="#2f8d46"/>' +
+'<line x1="480" y1="128" x2="570" y2="128" stroke="#666" stroke-width="2"/>' +
+'<text x="525" y="68" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">STRETCH</text>' +
+'<rect x="615" y="25" width="120" height="115" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="675" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Frame 5 (Apex)</text>' +
+'<circle cx="675" cy="70" r="14" fill="#2f8d46"/>' +
+'<line x1="630" y1="128" x2="720" y2="128" stroke="#666" stroke-width="2"/>' +
+'<text x="375" y="170" text-anchor="middle" font-size="12" fill="#555">24 fps = 1 frame every 41.6 ms | Squash &amp; Stretch preserves constant volume while conveying weight</text>' +
+'</svg>' +
+'<figcaption>Figure 4.1: Frame-by-frame sequence demonstrating Persistence of Vision, Frame Rate timing, and Principle #1 (Squash &amp; Stretch).</figcaption>' +
+'</figure>' +
+
+'<h2>3. Frame Rates Across Media</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Medium</th><th>Standard Frame Rate</th><th>Visual Characteristics</th></tr>' +
+'<tr><td><b>Cinema / Film</b></td><td><b>24 fps</b></td><td>Classic theatrical motion blur; standard for animated feature films.</td></tr>' +
+'<tr><td><b>Television (PAL / NTSC)</b></td><td><b>25 fps</b> (PAL) / <b>29.97 fps</b> (NTSC)</td><td>Broadcast television standard (India/Europe use 25 fps; North America/Japan use 29.97 fps).</td></tr>' +
+'<tr><td><b>Web UI &amp; Mobile Apps</b></td><td><b>30 – 60 fps</b></td><td>60 fps (16.6 ms/frame) delivers silky-smooth button transitions and scrolling.</td></tr>' +
+'<tr><td><b>VR &amp; Competitive Gaming</b></td><td><b>90 – 120+ fps</b></td><td>Required in Virtual Reality to prevent motion sickness and latency.</td></tr>' +
+'</table></div>' +
+
+'<h2>4. Disney\'s 12 Principles of Animation (In Depth)</h2>' +
+'<p>Codified by Disney animators Ollie Johnston and Frank Thomas in <i>The Illusion of Life</i>, these 12 rules govern realistic and appealing motion in both hand-drawn and digital UI/3-D animation:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>#</th><th>Principle</th><th>Deep Explanation &amp; Practical Multimedia Example</th></tr>' +
+'<tr><td><b>1</b></td><td><b>Squash and Stretch</b></td><td>Flattening or elongating an object along its path of motion to show flexibility, speed and mass while keeping total volume constant (e.g., a bouncing ball or elastic UI button press).</td></tr>' +
+'<tr><td><b>2</b></td><td><b>Anticipation</b></td><td>A small reverse movement preparing the viewer for the main action (e.g., crouching before a jump, or a modal card slightly shrinking before expanding).</td></tr>' +
+'<tr><td><b>3</b></td><td><b>Staging</b></td><td>Composing lighting, contrast, camera angle and negative space so the viewer\'s eye immediately locks onto the primary action without clutter.</td></tr>' +
+'<tr><td><b>4</b></td><td><b>Straight Ahead vs. Pose-to-Pose</b></td><td><b>Straight Ahead:</b> Drawing frame 1, 2, 3 sequentially (great for chaotic fire/water). <b>Pose-to-Pose:</b> Drawing main keyframes first and filling in-betweens (best for planned character &amp; UI motion).</td></tr>' +
+'<tr><td><b>5</b></td><td><b>Follow Through &amp; Overlapping Action</b></td><td>Connected parts stop at different times due to inertia—when a character halts, hair and coat tails keep moving briefly before settling.</td></tr>' +
+'<tr><td><b>6</b></td><td><b>Slow In and Slow Out (Easing)</b></td><td>Real objects accelerate gradually and decelerate smoothly instead of moving at robotic linear velocity (implemented via CSS <code>ease-in-out</code> cubic-bezier curves).</td></tr>' +
+'<tr><td><b>7</b></td><td><b>Arcs</b></td><td>Biological limbs and thrown projectiles travel along curved parabolic trajectories rather than rigid straight lines.</td></tr>' +
+'<tr><td><b>8</b></td><td><b>Secondary Action</b></td><td>Subtle supporting gestures (a character whistling or swinging arms while walking) that reinforce the primary emotion without stealing focus.</td></tr>' +
+'<tr><td><b>9</b></td><td><b>Timing</b></td><td>The number of frames allocated to an action: fewer frames = fast, light, energetic; more frames = heavy, slow, dramatic.</td></tr>' +
+'<tr><td><b>10</b></td><td><b>Exaggeration</b></td><td>Pushing poses, facial expressions and proportions slightly beyond reality so emotions read clearly even on small screens.</td></tr>' +
+'<tr><td><b>11</b></td><td><b>Solid Drawing</b></td><td>Rendering 2-D shapes with proper perspective, weight, anatomy and 3-D volume rather than flat "twinning" symmetry.</td></tr>' +
+'<tr><td><b>12</b></td><td><b>Appeal</b></td><td>Clear silhouette, charismatic proportions and pleasing design that hold audience engagement.</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Visualizes invisible concepts:</b> Makes abstract processes (anatomy, algorithms, physics) instantly understandable.',
+   '<b>Directs user attention:</b> Subtle motion guides eyes to call-to-action buttons, alerts and state transitions.',
+   '<b>Universal communication:</b> Conveys ideas across language barriers without heavy text blocks.'],
+  ['<b>Distraction if overused:</b> Bouncing banners and looping graphics cause cognitive overload and annoyance.',
+   '<b>High production effort:</b> Creating smooth, natural frame-by-frame or 3-D animation is time-consuming and costly.',
+   '<b>Accessibility &amp; motion sensitivity:</b> Rapid flashing or parallax motion can trigger vestibular discomfort (requires <code>prefers-reduced-motion</code> support).']
+)
+);
+
+/* TOPIC 2: ANIMATION BY COMPUTER & MAKING ANIMATIONS WORK */
+add('Unit IV','2. Animation by Computer & Making Animations Work',
+'<h2>1. Computer Animation Techniques (2-D &amp; 3-D)</h2>' +
+'<p>Computers automate the tedious labor of traditional hand-drawn animation by calculating intermediate frames mathematically from artist-defined <b>keyframes</b>.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 185" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="35" width="140" height="90" rx="8" fill="#2f8d46"/>' +
+'<text x="90" y="65" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">Keyframe 1 (t=0s)</text>' +
+'<circle cx="90" cy="96" r="14" fill="#fff"/>' +
+'<text x="90" y="118" text-anchor="middle" font-size="9.5" fill="#e8f5ec">Artist Sets Start Pose</text>' +
+'<line x1="160" y1="80" x2="215" y2="80" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="215" y="25" width="320" height="110" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2" stroke-dasharray="5,3"/>' +
+'<text x="375" y="50" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Computer Tweening (In-Betweening)</text>' +
+'<circle cx="265" cy="86" r="12" fill="#4cc26b" opacity="0.55"/>' +
+'<circle cx="335" cy="86" r="12" fill="#4cc26b" opacity="0.70"/>' +
+'<circle cx="405" cy="86" r="12" fill="#4cc26b" opacity="0.85"/>' +
+'<circle cx="475" cy="86" r="12" fill="#2f8d46" opacity="0.95"/>' +
+'<text x="375" y="120" text-anchor="middle" font-size="10.5" fill="#333">Interpolates Position, Scale, Rotation, Opacity &amp; Color</text>' +
+'<line x1="535" y1="80" x2="590" y2="80" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="590" y="35" width="140" height="90" rx="8" fill="#2f8d46"/>' +
+'<text x="660" y="65" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#fff">Keyframe 2 (t=1s)</text>' +
+'<rect x="646" y="82" width="28" height="28" rx="4" fill="#fff"/>' +
+'<text x="660" y="118" text-anchor="middle" font-size="9.5" fill="#e8f5ec">Artist Sets End Pose</text>' +
+'<text x="375" y="168" text-anchor="middle" font-size="12" fill="#555">Keyframe &amp; Tweening Pipeline: Artist defines extremes; software interpolates intermediate frames</text>' +
+'</svg>' +
+'<figcaption>Figure 4.2: Keyframe interpolation (tweening) automatically generates smooth intermediate frames between start and end states.</figcaption>' +
+'</figure>' +
+
+'<h3 class="s">A. 2-D Computer Animation Methods</h3>' +
+'<ul>' +
+'<li><b>Cel Animation (Layered Sprites):</b> Derived from Disney\'s transparent celluloid sheets—a static background layer remains unchanged while only foreground character/object layers move per frame.</li>' +
+'<li><b>Path Animation:</b> Moves a graphic sprite along a drawn vector trajectory (line, arc, or Bezier spline) while optionally rotating it to match the curve tangent.</li>' +
+'<li><b>Keyframe Animation &amp; Tweening (In-Betweening):</b> The animator specifies start and end frames (<b>keyframes</b>), and the computer interpolates all intermediate frames (<b>tweens</b>) for position, scale, rotation, opacity, or shape.</li>' +
+'</ul>' +
+
+'<h3 class="s">B. 3-D Computer Animation Pipeline</h3>' +
+'<ol>' +
+'<li><b>3-D Modelling:</b> Constructing virtual polygon meshes or NURBS surfaces (extruding, lathing, sculpting).</li>' +
+'<li><b>Rigging &amp; Skinning:</b> Building an internal hierarchical skeleton of bones/joints and binding the outer mesh to it.</li>' +
+'<li><b>Kinematics &amp; Inverse Kinematics (IK):</b> <i>Forward Kinematics</i> rotates each joint top-down (shoulder &rarr; elbow &rarr; hand); <i>Inverse Kinematics (IK)</i> lets the animator drag the hand to a target and automatically solves elbow and shoulder angles.</li>' +
+'<li><b>Texturing, Lighting &amp; Rendering:</b> Applying PBR materials, placing virtual cameras/lights, and computing final 2-D frames (ray tracing / rasterization).</li>' +
+'</ol>' +
+
+'<h3 class="s">C. Special Transformation Effects</h3>' +
+'<ul>' +
+'<li><b>Morphing:</b> Smoothly transforming one image into a completely different image (e.g., a human face turning into a tiger) by mapping corresponding control points/grids and cross-dissolving textures simultaneously.</li>' +
+'<li><b>Warping:</b> Deforming a single image without changing it into another object (e.g., water ripples, magnifying lens bulge, caricature stretch).</li>' +
+'</ul>' +
+
+'<h2>2. Practical Example: Smooth Eased Animation in CSS3</h2>' +
+c('/* Principle #6: Slow-In / Slow-Out Easing + GPU Transform */\n' +
+  '.pulse-btn {\n' +
+  '  background: #2f8d46;\n' +
+  '  color: #fff;\n' +
+  '  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);\n' +
+  '}\n' +
+  '.pulse-btn:hover {\n' +
+  '  transform: translateY(-3px) scale(1.04);\n' +
+  '}',
+  'Animates on GPU compositor layer at 60 fps without triggering expensive layout reflows.',
+  'GPU-Accelerated Web Animation Example') +
+
+'<h2>3. Making Animations That Work (Production Checklist)</h2>' +
+'<ul>' +
+'<li><b>Keep file sizes compact:</b> Prefer vector formats (SVG, CSS3, HTML5 Canvas, Lottie JSON) over bloated frame-by-frame GIFs or uncompressed videos.</li>' +
+'<li><b>Provide playback controls:</b> For instructional animations, give users <b>Play, Pause, Replay, and Scrub</b> controls so learners can study complex steps at their own pace.</li>' +
+'<li><b>Test on low-end target hardware:</b> Complex particle effects or 3-D WebGL scenes that run at 60 fps on a developer desktop may drop to 8 fps on budget smartphones.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Massive time savings via tweening:</b> Animators only draw keyframes while software generates dozens of smooth in-betweens.',
+   '<b>Non-destructive &amp; editable:</b> Curves, easing speeds, camera angles and textures can be tweaked anytime without redrawing from scratch.',
+   '<b>Tiny vector/code footprint:</b> CSS3/SVG/Lottie animations scale infinitely at crisp resolution while using only a few kilobytes.'],
+  ['<b>Heavy CPU/GPU rendering cost for 3-D:</b> Ray-traced 3-D scenes can take minutes or hours per frame to render.',
+   '<b>Robotic look if poorly eased:</b> Relying on default linear computer tweens without manual easing curves looks stiff and unnatural.',
+   '<b>Steep software learning curve:</b> 3-D rigging, IK, shader nodes and timeline graphs require specialized training.']
+)
+);
+
+/* TOPIC 3: USING VIDEO & WORKING WITH DISPLAYS */
+add('Unit IV','3. Video: Using Video & Working with Displays (Deep Dive)',
+'<h2>1. Using Video in Multimedia</h2>' +
+'<p><b>Digital Video</b> combines moving photographic frames with synchronized audio. Among all multimedia elements, video provides the highest degree of <b>realism, credibility, and emotional impact</b>—ideal for live demonstrations, interviews, medical procedures, and news—but it also imposes the heaviest demands on <b>storage capacity, memory, CPU/GPU decoding, and network bandwidth</b>.</p>' +
+
+'<h2>2. Analog Video vs. Digital Video</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Attribute</th><th>Analog Video</th><th>Digital Video</th></tr>' +
+'<tr><td><b>Signal Representation</b></td><td>Continuous fluctuating electrical voltage on magnetic tape (VHS, Betacam)</td><td>Discrete binary numbers (<code>0</code>s and <code>1</code>s) representing pixels and frames</td></tr>' +
+'<tr><td><b>Generation Loss</b></td><td>Degrades noticeably every time a tape is copied or edited</td><td><b>Zero generation loss</b>—1,000th digital copy is identical to the master</td></tr>' +
+'<tr><td><b>Access &amp; Editing</b></td><td>Linear access (must fast-forward/rewind tape sequentially)</td><td>Instant random access to any frame via Non-Linear Editing (NLE) timelines</td></tr>' +
+'<tr><td><b>Distribution</b></td><td>Physical tapes or analog RF broadcast waves</td><td>Instant web streaming, downloads, USB, Blu-ray and mobile apps</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Broadcast Standards &amp; Scanning Methods</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Standard</th><th>Geographic Regions</th><th>Frame Rate</th><th>Resolution / Lines</th></tr>' +
+'<tr><td><b>NTSC</b></td><td>North America, Japan, South Korea, parts of South America</td><td><b>29.97 fps</b> (30 fps)</td><td>525 scan lines (480 visible)</td></tr>' +
+'<tr><td><b>PAL</b></td><td>India, UK, Europe, Australia, China, Middle East</td><td><b>25 fps</b></td><td>625 scan lines (576 visible)</td></tr>' +
+'<tr><td><b>SECAM</b></td><td>France, Russia, Eastern Europe, parts of Africa</td><td><b>25 fps</b></td><td>625 scan lines (576 visible)</td></tr>' +
+'<tr><td><b>HDTV / UHD</b></td><td>Global Digital Standard (ATSC / DVB)</td><td>24, 25, 30, 50, 60 fps</td><td>720p (1280&times;720), 1080p (1920&times;1080), 4K UHD (3840&times;2160)</td></tr>' +
+'</table></div>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="25" width="335" height="145" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="187" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#c0392b">Interlaced Scan (e.g., 1080i)</text>' +
+'<line x1="45" y1="68" x2="330" y2="68" stroke="#c0392b" stroke-width="2.5"/>' +
+'<line x1="45" y1="80" x2="330" y2="80" stroke="#1f6b33" stroke-width="2.5" stroke-dasharray="6,3"/>' +
+'<line x1="45" y1="92" x2="330" y2="92" stroke="#c0392b" stroke-width="2.5"/>' +
+'<line x1="45" y1="104" x2="330" y2="104" stroke="#1f6b33" stroke-width="2.5" stroke-dasharray="6,3"/>' +
+'<line x1="45" y1="116" x2="330" y2="116" stroke="#c0392b" stroke-width="2.5"/>' +
+'<line x1="45" y1="128" x2="330" y2="128" stroke="#1f6b33" stroke-width="2.5" stroke-dasharray="6,3"/>' +
+'<text x="187" y="153" text-anchor="middle" font-size="10.5" fill="#333">Pass 1: Odd Lines (Red) &rarr; Pass 2: Even Lines (Green)</text>' +
+'<rect x="395" y="25" width="335" height="145" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="562" y="48" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f6b33">Progressive Scan (e.g., 1080p)</text>' +
+'<line x1="420" y1="68" x2="705" y2="68" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<line x1="420" y1="80" x2="705" y2="80" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<line x1="420" y1="92" x2="705" y2="92" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<line x1="420" y1="104" x2="705" y2="104" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<line x1="420" y1="116" x2="705" y2="116" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<line x1="420" y1="128" x2="705" y2="128" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<text x="562" y="153" text-anchor="middle" font-size="10.5" fill="#333">Single Pass: Lines 1, 2, 3, 4, 5, 6 Drawn Sequentially</text>' +
+'<text x="375" y="196" text-anchor="middle" font-size="12" fill="#555">Always use Progressive Scan (p) for computer monitors, web video, and LCD/OLED displays</text>' +
+'</svg>' +
+'<figcaption>Figure 4.3: Interlaced scanning (two alternating half-frame fields) vs. Progressive scanning (complete frame per refresh).</figcaption>' +
+'</figure>' +
+
+'<h2>4. Working with Video &amp; Displays: Aspect Ratio, Chroma &amp; Safe Areas</h2>' +
+'<ul>' +
+'<li><b>Aspect Ratio:</b> Proportional relationship between width and height: <b>4:3</b> (classic CRT TV), <b>16:9</b> (widescreen HD/YouTube/monitors), <b>21:9</b> (ultrawide cinema), and <b>9:16</b> (vertical mobile Reels/Shorts). Mismatched ratios cause black bars (<i>letterboxing</i> top/bottom or <i>pillarboxing</i> left/right).</li>' +
+'<li><b>Chroma Subsampling (4:4:4 vs. 4:2:2 vs. 4:2:0):</b> Exploits the fact that human eyes are far more sensitive to brightness (<i>luma</i>) than colour detail (<i>chroma</i>). <b>4:2:0</b> cuts colour data by 75% with almost no visible loss on natural video, though 4:4:4 keeps sharp text edges crisp.</li>' +
+'<li><b>Overscan &amp; Title-Safe Area:</b> Traditional TVs crop the outer 5–10% of the video frame. Keep important text, subtitles and logos inside the central <b>90% Title-Safe Zone</b>.</li>' +
+'</ul>' +
+
+'<h2>5. Uncompressed Video File Size Calculation Example</h2>' +
+c('Resolution = 1920 x 1080 (Full HD), Color Depth = 24-bit (3 Bytes/pixel), Frame Rate = 30 fps\n' +
+  'Pixels per frame = 1920 * 1080 = 2,073,600 pixels\n' +
+  'Bytes per frame  = 2,073,600 * 3 = 6,220,800 Bytes (~5.93 MB/frame)\n' +
+  'Data rate / sec  = 5.93 MB * 30 fps = 177.9 MB/s (1,423 Mbps!)\n' +
+  '1 Minute Raw HD  = 177.9 MB * 60 s = 10,674 MB (~10.42 GB!)',
+  'Raw Full HD video requires ~10.4 GB/min—proving why video codecs (H.264/HEVC) are essential!',
+  'Uncompressed HD Video Bandwidth & Storage Math') +
+
+pc(
+  ['<b>Unmatched realism &amp; trust:</b> Captures real people, facial expressions, live experiments and real-world environments.',
+   '<b>High engagement &amp; storytelling power:</b> Combines sight, motion and synchronized sound into a compelling narrative.',
+   '<b>Digital precision:</b> Supports frame-accurate editing, instant seeking and adaptive bitrate streaming.'],
+  ['<b>Extreme file size &amp; bandwidth requirements:</b> Even compressed HD video consumes megabytes per second.',
+   '<b>High hardware decoding load:</b> 4K/60fps playback can drain mobile batteries and stutter on older CPUs without hardware acceleration.',
+   '<b>Difficult to update after shooting:</b> Fixing a spoken mistake often requires re-shooting rather than editing a quick line of text.']
+)
+);
+
+/* TOPIC 4: DIGITAL VIDEO CONTAINERS, OBTAINING & EDITING VIDEO */
+add('Unit IV','4. Digital Video Containers, Obtaining & Editing Video',
+'<h2>1. Video Codecs vs. Digital Video Containers</h2>' +
+'<p>Students frequently confuse <b>codecs</b> and <b>containers</b>. A video file is like a shipping box (the <b>container</b>) holding compressed items inside (the <b>codecs</b>):</p>' +
+'<ul>' +
+'<li><b>Codec (Coder-Decoder):</b> The mathematical compression algorithm that shrinks raw video frames (e.g., <b>H.264/AVC, H.265/HEVC, VP9, AV1</b>) and audio waves (e.g., <b>AAC, Opus, MP3</b>) using spatial (intra-frame) and temporal (inter-frame delta) compression.</li>' +
+'<li><b>Container Format:</b> The wrapper file structure (<code>.mp4, .mov, .mkv, .webm, .avi</code>) that bundles the compressed video stream, multiple audio tracks, closed captions/subtitles, chapter markers, and metadata into one synchronized file.</li>' +
+'</ul>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="65" y="18" width="620" height="168" rx="12" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<text x="375" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f6b33">Digital Video Container Wrapper (.MP4 / .MKV / .MOV / .WEBM)</text>' +
+'<rect x="90" y="62" width="180" height="102" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="180" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Video Track (Codec)</text>' +
+'<text x="180" y="108" text-anchor="middle" font-size="11" fill="#333">H.264 / H.265 (HEVC)</text>' +
+'<text x="180" y="125" text-anchor="middle" font-size="11" fill="#333">VP9 / AV1</text>' +
+'<text x="180" y="145" text-anchor="middle" font-size="9.5" fill="#666">Spatial + Temporal Compression</text>' +
+'<rect x="290" y="62" width="170" height="102" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="375" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Audio Track(s)</text>' +
+'<text x="375" y="108" text-anchor="middle" font-size="11" fill="#333">AAC / Opus / MP3 / AC3</text>' +
+'<text x="375" y="125" text-anchor="middle" font-size="11" fill="#333">(Multi-Language Stereo)</text>' +
+'<text x="375" y="145" text-anchor="middle" font-size="9.5" fill="#666">Synced via Timecode</text>' +
+'<rect x="480" y="62" width="180" height="102" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="570" y="88" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">Subtitles &amp; Metadata</text>' +
+'<text x="570" y="108" text-anchor="middle" font-size="11" fill="#333">SRT / WebVTT Captions</text>' +
+'<text x="570" y="125" text-anchor="middle" font-size="11" fill="#333">Chapters, FPS, Aspect Ratio</text>' +
+'<text x="570" y="145" text-anchor="middle" font-size="9.5" fill="#666">Index Header (moov atom)</text>' +
+'</svg>' +
+'<figcaption>Figure 4.4: Anatomy of a Digital Video Container bundling compressed video, multi-track audio, captions and sync metadata.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Major Digital Video Containers Compared</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Container</th><th>Extension</th><th>Supported Codecs</th><th>Primary Strengths &amp; Use Cases</th></tr>' +
+'<tr><td><b>MPEG-4 Part 14</b></td><td><code>.mp4</code></td><td>H.264, H.265, AV1 + AAC, MP3</td><td><b>Universal industry standard</b>—plays natively on every browser, smartphone, TV, and social platform.</td></tr>' +
+'<tr><td><b>QuickTime Movie</b></td><td><code>.mov</code></td><td>H.264, Apple ProRes + AAC, PCM</td><td>Apple\'s native container; widely used in professional editing suites for high-bitrate intermediate masters.</td></tr>' +
+'<tr><td><b>WebM</b></td><td><code>.webm</code></td><td>VP8, VP9, AV1 + Vorbis, Opus</td><td>Open, royalty-free format backed by Google/Mozilla for HTML5 web video with alpha transparency support.</td></tr>' +
+'<tr><td><b>Matroska</b></td><td><code>.mkv</code></td><td>Virtually any video/audio codec</td><td>Open-source container ideal for archiving movies with multiple audio dubs and soft subtitle tracks.</td></tr>' +
+'<tr><td><b>AVI</b></td><td><code>.avi</code></td><td>DivX, Xvid, Uncompressed</td><td>Legacy Microsoft container (1992); lacks modern streaming metadata and produces large files.</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Obtaining Video Clips</h2>' +
+'<ul>' +
+'<li><b>Original Camera Production:</b> Filming custom scenes using smartphones, mirrorless/DSLR cameras, or cinema camcorders.</li>' +
+'<li><b>Screen Capture / Screencasting:</b> Recording software walkthroughs, coding tutorials, or gameplay at lossless crispness (OBS Studio, Camtasia).</li>' +
+'<li><b>Stock Video &amp; Archival Footage:</b> Licensing royalty-free B-roll clips (Pexels, Pond5, Shutterstock) or public-domain government archives—always verify commercial licensing and human model releases.</li>' +
+'</ul>' +
+
+'<h2>4. Shooting Video: Professional Field Guidelines</h2>' +
+'<ul>' +
+'<li><b>Camera Stabilization:</b> Always mount on a fluid-head <b>tripod</b> or 3-axis motorized <b>gimbal</b>; shaky handheld footage causes viewer fatigue and wastes compression bitrate.</li>' +
+'<li><b>Three-Point Lighting Setup:</b> Place a bright <b>Key Light</b> at 45&deg; to the subject, a softer <b>Fill Light</b> on the opposite side to soften shadows, and a <b>Back (Rim) Light</b> behind the subject to separate them from the background. Never shoot subjects in front of bright windows.</li>' +
+'<li><b>Clean Location Audio:</b> Clip a <b>lavalier microphone</b> 6–8 inches below the speaker\'s chin or aim a directional <b>shotgun mic</b> just out of frame—viewers forgive average video quality, never bad audio.</li>' +
+'<li><b>Composition &amp; Rule of Thirds:</b> Imagine a 3&times;3 grid over the frame; align the subject\'s eyes along the upper horizontal third line with natural headroom and looking room.</li>' +
+'</ul>' +
+
+'<h2>5. Editing Video: Non-Linear Editing (NLE) Workflow</h2>' +
+'<p>In <b>Non-Linear Editing (NLE)</b> tools (DaVinci Resolve, Adobe Premiere Pro, Final Cut Pro), editors manipulate virtual pointers to source clips on a multi-track timeline without altering the original camera files:</p>' +
+'<ol>' +
+'<li><b>Logging &amp; Rough Cut:</b> Import clips, trim dead air, and assemble the core story sequence on Track V1.</li>' +
+'<li><b>B-Roll &amp; Cutaways (Track V2):</b> Layer illustrative close-ups, diagrams, and screen recordings over talking-head narration to hide jump cuts.</li>' +
+'<li><b>Transitions &amp; Titles:</b> Use clean <b>straight cuts</b> 90% of the time, reserved <b>cross-dissolves</b> for time/location shifts, and add clean <b>lower-third name plates</b> and <b>SRT closed captions</b>.</li>' +
+'<li><b>Color Correction &amp; Audio Sweetening:</b> Match exposure and white balance across shots, remove background hum, and normalize dialogue to <b>-14 LUFS</b> before exporting as H.264 MP4.</li>' +
+'</ol>' +
+
+'<h2>6. HTML5 Adaptive Video Integration Example</h2>' +
+c('<video controls width="100%" poster="lecture-thumbnail.jpg" preload="metadata">\n' +
+  '  <source src="unit4-demo.webm" type="video/webm">\n' +
+  '  <source src="unit4-demo.mp4" type="video/mp4">\n' +
+  '  <track src="captions-en.vtt" kind="subtitles" srclang="en" label="English" default>\n' +
+  '  Your browser does not support HTML5 video.\n' +
+  '</video>',
+  'Provides WebM + MP4 cross-browser fallbacks, poster preview frame, and accessible WebVTT subtitles.',
+  'HTML5 Responsive Video Player with Subtitles') +
+
+pc(
+  ['<b>Non-destructive NLE editing:</b> Original camera masters stay untouched while unlimited cuts, colour grades and effects are tested.',
+   '<b>High compression efficiency:</b> Modern codecs (H.264/H.265/AV1) shrink raw 10 GB/min HD footage down to ~15–40 MB/min with sharp clarity.',
+   '<b>Multi-track flexibility:</b> Containers like MP4 and MKV bundle multiple languages, captions and chapters in a single portable file.'],
+  ['<b>Codec compatibility traps:</b> An <code>.mp4</code> or <code>.mov</code> file may still fail to play if encoded with an unsupported codec (e.g., ProRes on basic web browsers).',
+   '<b>Time-consuming post-production:</b> Lighting setups, multi-track editing, colour grading and export rendering demand significant skill and time.',
+   '<b>Generation loss on repeated lossy exports:</b> Re-compressing an already compressed MP4 multiple times degrades sharpness and introduces block artifacts.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit IV (In-Depth)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with Diagrams, Examples, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Multimedia Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
